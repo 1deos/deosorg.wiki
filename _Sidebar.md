@@ -4,6 +4,4 @@
 
 ### [[Home]]
 
-<br>
-
 ## Releases
