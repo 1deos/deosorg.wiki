@@ -2,8 +2,12 @@
 
 # Knowledge Base
 * __[[Home]]__
+
+## Projects
 * __[[ΔOS]]__
+<br><br>
 * __[[ΔGIT]]__
+<br><br>
 * __[[ΔWEB]]__
 
 ## Releases
