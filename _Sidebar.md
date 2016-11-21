@@ -9,6 +9,6 @@
 * __[[ΔWEB]]__
 
 ## Releases
-### __[ΔGIT v0.1-alpha](#)__
-### __[ΔOS v0.3-alpha](https://github.com/DeSantisInc/DeOS/wiki/%CE%94OS-:-v0.3)__
-### __[ΔWEB v0.1-alpha](#)__
+* __[ΔGIT v0.1-alpha](#)__
+* __[ΔOS v0.3-alpha](https://github.com/DeSantisInc/DeOS/wiki/%CE%94OS-:-v0.3)__
+* __[ΔWEB v0.1-alpha](#)__
