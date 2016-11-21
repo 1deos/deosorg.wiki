@@ -6,6 +6,6 @@
 
 ## Releases
 
-* __[ΔOS v0.2-alpha](https://github.com/DeSantisInc/DeOS/releases/tag/v0.2-alpha)__
+* __[ΔOS v0.2-alpha](https://github.com/DeSantisInc/DeOS/wiki/%CE%94OS-:-v0.2)__
 
-* __[ΔOS v0.1-alpha](https://github.com/DeSantisInc/DeOS/releases/tag/v0.1-alpha)__
+* __[ΔOS v0.1-alpha](https://github.com/DeSantisInc/DeOS/wiki/%CE%94OS-:-v0.1)__
