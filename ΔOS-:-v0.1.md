@@ -2,7 +2,7 @@ __*[Home][url_home] / Releases / ΔOS / v0.1-alpha*__
 
 # ΔOS v0.1-alpha
 
-__[RELEASE][url_release] | [TASKS][url_tasks] | [ISSUES][link_issues_open] [[CLOSED][link_issues_closed]] | [PULL REQUESTS][link_pulls_open] [[CLOSED][link_pulls_closed]]__
+__[RELEASE][url_release] | [TASK BOARD][url_tasks] | [ISSUES][link_issues_open] [[CLOSED][link_issues_closed]] | [PULL REQUESTS][link_pulls_open] [[CLOSED][link_pulls_closed]]__
 
 ---
 
