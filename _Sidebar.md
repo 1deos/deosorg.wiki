@@ -4,6 +4,8 @@
 
 ### [[Home]]
 
+### [[ΔOS]]
+
 ## Releases
 
 * __[ΔOS v0.3-alpha](https://github.com/DeSantisInc/DeOS/wiki/%CE%94OS-:-v0.3)__
