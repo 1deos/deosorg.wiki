@@ -2,9 +2,9 @@
 
 # Knowledge Base
 
-### [[Home]]
+#### [[Home]]
 
-### [[ΔOS]]
+#### [[ΔOS]]
 
 ## Releases
 
