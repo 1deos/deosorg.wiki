@@ -2,10 +2,10 @@
 
 # Knowledge Base
 
-* [[Home]]
+### [[Home]]
 
 ## Releases
 
-* [ΔOS v0.2-alpha](https://github.com/DeSantisInc/DeOS/releases/tag/v0.2-alpha)
+* __[ΔOS v0.2-alpha](https://github.com/DeSantisInc/DeOS/releases/tag/v0.2-alpha)__
 
-* [ΔOS v0.1-alpha](https://github.com/DeSantisInc/DeOS/releases/tag/v0.1-alpha)
+* __[ΔOS v0.1-alpha](https://github.com/DeSantisInc/DeOS/releases/tag/v0.1-alpha)__
