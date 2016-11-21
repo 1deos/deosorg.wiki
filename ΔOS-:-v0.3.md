@@ -4,4 +4,4 @@ __*[Home][url_home] / ΔOS / v0.3-alpha*__
 
 ---
 
-[url_home](https://github.com/DeSantisInc/DeOS/wiki)
+[url_home]: https://github.com/DeSantisInc/DeOS/wiki
