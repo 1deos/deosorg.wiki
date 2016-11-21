@@ -1,4 +1,4 @@
-__*[Home][url_home] / ΔOS / v0.2-alpha*__
+__*[Home][url_home] / Releases / ΔOS / v0.2-alpha*__
 
 # ΔOS v0.2-alpha
 
