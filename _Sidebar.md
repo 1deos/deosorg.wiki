@@ -6,7 +6,7 @@
 ## Projects
 * __[[ΔGIT]]__
 * __[ΔNGINX](https://github.com/DeSantisInc/DeOS/wiki/DeNGINX)__
-* __[[ΔOS]]__
+* __[ΔOS](https://github.com/DeSantisInc/DeOS/wiki/DeOS)__
 * __[[ΔWEB]]__
 
 ## Releases
