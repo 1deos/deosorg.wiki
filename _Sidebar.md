@@ -8,11 +8,7 @@
 * __[ΔOS v0.3-alpha](https://github.com/DeSantisInc/DeOS/wiki/%CE%94OS-:-v0.3)__
 * __[ΔOS v0.2-alpha](https://github.com/DeSantisInc/DeOS/wiki/%CE%94OS-:-v0.2)__
 * __[ΔOS v0.1-alpha](https://github.com/DeSantisInc/DeOS/wiki/%CE%94OS-:-v0.1)__
-
----
-
+<br>
 * __[ΔGIT v0.1-alpha](#)__
-
----
-
+<br>
 * __[ΔWEB v0.1-alpha](#)__
