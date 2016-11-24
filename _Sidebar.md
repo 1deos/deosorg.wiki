@@ -4,7 +4,7 @@
 ### __[[Home]]__
 
 ## Projects
-* __[[ΔGIT]]__
+* __[ΔGIT](https://github.com/DeSantisInc/DeOS/wiki/DeGIT)__
 * __[ΔNGINX](https://github.com/DeSantisInc/DeOS/wiki/DeNGINX)__
 * __[ΔOS](https://github.com/DeSantisInc/DeOS/wiki/DeOS)__
 * __[[ΔWEB]]__
