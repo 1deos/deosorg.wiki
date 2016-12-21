@@ -3,7 +3,7 @@
 # Knowledge Base
 ### __[[Home]]__
 
-## `ΔOS`
+### ΔOS
 * __[`.editorconfig`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.editorconfig)__
 * __[`.editorconfig`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.editorconfig)__
 * __[`.editorconfig`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.editorconfig)__
