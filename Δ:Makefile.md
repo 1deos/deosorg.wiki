@@ -330,6 +330,7 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @$(MAKE) webpy
     @$(MAKE) terminal
     @$(MAKE) bips
+    @-$(MAKE) wikiup
     @Δ(data['meta']['hook']['post'])
 else
     @Δ(data['meta']['else:host'])
