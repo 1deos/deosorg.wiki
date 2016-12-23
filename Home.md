@@ -10,7 +10,7 @@
     </tr>
     <tr>
       <td>
-        <h5>Table of Contents</h5>
+        <h5>Contents</h5>
         <b>﹂</b> <a href="#rules">
         Rules
         </a><br>
