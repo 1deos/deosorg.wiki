@@ -34,3 +34,11 @@
 * Free a resource in the same layer that allocated it.
 * Detect errors at a low level, handle them at a high level.
 * Use exceptions only for exceptional situations.
+
+### Debugging
+* Look for familiar patterns.
+* Examine the most recent change.
+* Don't make the same mistake twice.
+* Debug it now, not later.
+* Get a stack trace.
+* Read before typing.
