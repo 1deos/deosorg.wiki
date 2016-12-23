@@ -4,7 +4,7 @@
 
 ```yaml
 type: object
-required: [config, plugins, ssh]
+required: [config, ssh, plugins]
 properties:
   config:
     type: object
@@ -65,7 +65,7 @@ Vagrant.configure('2') do |config|
   config.vm.box_check_update = Δ(data['config']['box']['check_update'])
 
 
-  config.ssh.paranoid = Δ(data['config']['ssh']['paranoid'])
+  config.ssh.paranoid = Δ(data['ssh']['paranoid'])
   if ARGV[0] == 'ssh' ? config.ssh.shell = ENV['DeOS_VM_SHELL_SSH']
                       : config.ssh.shell = ENV['DeOS_VM_SHELL_DEFAULT']
   end # set_shell
