@@ -19,3 +19,7 @@
 * Use character constants, not integers.
 * Use the language to calculate the size of an object.
 * Don't belabor the obvious.
+* Comment functions and global data.
+* Don't comment bad code, rewrite it.
+* Don't contradict the code.
+* Clarify, don't confuse.
