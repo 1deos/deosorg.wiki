@@ -5,8 +5,8 @@
 
 ## ΔOS
 * __boot__
-- `init`
-- `python`
+  - [`init`](https://github.com/DeSantisInc/DeOS/wiki/Δ:boot:init)
+  - [`python`](https://github.com/DeSantisInc/DeOS/wiki/Δ:boot:python)
 * [`.editorconfig`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.editorconfig)
 * [`.gitignore`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.gitignore)
 * [`.nvmrc`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.nvmrc)
