@@ -1,4 +1,4 @@
-[[[https://github.com/DeSantisInc/DeOS/raw/master/var/asset/icons/512x512.png|alt="21 Logo"|height=210px|width=210px]]](https://www.desantisinc.com)
+[[[https://pbs.twimg.com/profile_images/808815080351690752/yPERkc-j.jpg|alt="DeSantisInc"|height=210px|width=210px]]](https://www.desantisinc.com)
 
 # Knowledge Base
 ### __[[Home]]__
