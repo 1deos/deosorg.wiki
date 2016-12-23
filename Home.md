@@ -42,3 +42,7 @@
 * Debug it now, not later.
 * Get a stack trace.
 * Read before typing.
+* Explain your code to someone else.
+* Make the bug reproducible.
+* Divide and conquer.
+* Study the numerology of failures.
