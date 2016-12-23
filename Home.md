@@ -22,6 +22,12 @@
         <b>&nbsp;&nbsp;&nbsp;﹂</b> <a href="#testing">
         Testing
         </a><br>
+        <b>&nbsp;&nbsp;&nbsp;﹂</b> <a href="#performance">
+        Performance
+        </a><br>
+        <b>&nbsp;&nbsp;&nbsp;﹂</b> <a href="#portability">
+        Portability
+        </a><br>
       </td>
     </tr>
   </tbody>
