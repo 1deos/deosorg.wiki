@@ -4,7 +4,7 @@
 ### __[[Home]]__
 
 ## ΔOS
-* __boot__
+* __*boot*__
   - [`init`](https://github.com/DeSantisInc/DeOS/wiki/Δ:boot:init)
   - [`python`](https://github.com/DeSantisInc/DeOS/wiki/Δ:boot:python)
 * [`.editorconfig`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.editorconfig)
