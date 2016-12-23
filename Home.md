@@ -3,6 +3,7 @@
 ## Rules
 
 ### Style
+
 * Use descriptive names for globals, short names for locals.
 * Be consistent.
 * Use active names for functions.
@@ -27,6 +28,7 @@
 * Clarify, don't confuse.
 
 ### Interfaces
+
 * Hide implementation details.
 * Choose a small orthogonal set of primitives.
 * Don't reach behind the user's back.
@@ -36,6 +38,7 @@
 * Use exceptions only for exceptional situations.
 
 ### Debugging
+
 * Look for familiar patterns.
 * Examine the most recent change.
 * Don't make the same mistake twice.
@@ -52,3 +55,19 @@
 * Draw a picture.
 * Use tools.
 * Keep records.
+
+### Testing
+
+* Test code at its boundaries.
+* Test pre- and post-conditions.
+* Use assertions.
+* Program defensively.
+* Check error returns.
+* Test incrementally.
+* Test simple parts first.
+* Know what output to expect.
+* Verify conservation properties.
+* Compare independent implementations.
+* Measure test coverage.
+* Automate regression testing.
+* Create self contained tests.
