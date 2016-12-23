@@ -29,7 +29,7 @@ config:
   vm:
     name: DeVM
 plugins:
-  reboot: './src/vagrant/reboot'
+  reboot: ./src/vagrant/reboot
 ```
 
 ## Template
@@ -38,7 +38,7 @@ plugins:
 Δ with (data=None)
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
-require Δ(data['plugins']['reboot'])
+require 'Δ(data['plugins']['reboot'])'
 Vagrant.configure('2') do |config|
   config.vm.define :Δ(data['config']['vm']['name']) do |t| end
   #config.vm.box = ENV['DeOS_VM_BOX']
