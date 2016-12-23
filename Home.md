@@ -12,3 +12,10 @@
 * Be clear.
 * Be careful with side effects.
 * Use a consistent indentation and brace style.
+* Avoid function macros.
+* Parenthesize the macro body and arguments.
+* Give names to magic numbers.
+* Define numbers as constants, not macros.
+* Use character constants, not integers.
+* Use the language to calculate the size of an object.
+* Don't belabor the obvious.
