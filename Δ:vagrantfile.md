@@ -47,15 +47,20 @@ plugins:
 Δ with (data=None)
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
+
 require 'Δ(data['plugins']['reboot'])'
+
 Vagrant.configure('2') do |config|
+
   config.vm.define :Δ(data['config']['vm']['name']) do |t| end
   config.vm.box = Δ(data['config']['box']['name'])
   config.vm.box_check_update = Δ(data['config']['box']['check_update'])
+
   #config.ssh.paranoid = true
   #if ARGV[0] == 'ssh' ? config.ssh.shell = ENV['DeOS_VM_SHELL_SSH']
   #                    : config.ssh.shell = ENV['DeOS_VM_SHELL_DEFAULT']
   #end # set_shell
+
   #if ENV['DeOS_RUN_SERVER'] != '0'
   #  config.vm.network :forwarded_port,
   #    guest: ENV['DeOS_VM_PORT_GUEST_0'],
