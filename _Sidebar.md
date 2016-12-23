@@ -23,5 +23,3 @@
 
 * [`Makefile`](https://github.com/DeSantisInc/DeOS/wiki/Δ:Makefile)
 * [`Vagrantfile`](https://github.com/DeSantisInc/DeOS/wiki/Δ:Vagrantfile)
-
----
