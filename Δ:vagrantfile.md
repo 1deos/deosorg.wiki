@@ -8,8 +8,14 @@ required: [config, plugins]
 properties:
   config:
     type: object
-    required: [vm]
+    required: [box, vm]
     properties:
+      box:
+        type: object
+        required: [check_update, name]
+        properties:
+          check_update: {type: string}
+          name: {type: string}
       vm:
         type: object
         required: [name]
@@ -26,6 +32,9 @@ properties:
 
 ```yaml
 config:
+  box:
+    check_update: 'true'
+    name: ENV['DeOS_VM_BOX']
   vm:
     name: DeVM
 plugins:
@@ -41,8 +50,8 @@ plugins:
 require 'Δ(data['plugins']['reboot'])'
 Vagrant.configure('2') do |config|
   config.vm.define :Δ(data['config']['vm']['name']) do |t| end
-  #config.vm.box = ENV['DeOS_VM_BOX']
-  #config.vm.box_check_update = true
+  config.vm.box = Δ(data['config']['box']['name']
+  config.vm.box_check_update = Δ(data['config']['box']['check_update']
   #config.ssh.paranoid = true
   #if ARGV[0] == 'ssh' ? config.ssh.shell = ENV['DeOS_VM_SHELL_SSH']
   #                    : config.ssh.shell = ENV['DeOS_VM_SHELL_DEFAULT']
