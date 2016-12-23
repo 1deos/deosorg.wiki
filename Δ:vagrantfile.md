@@ -72,6 +72,7 @@ Vagrant.configure('2') do |config|
   #    guest: ENV['DeOS_VM_PORT_GUEST_2'],
   #    host: ENV['DeOS_VM_PORT_HOST_2']
   #end # run_server
+
   #if ENV['DeOS_FILESYNC'] != '0'
   #  config.vm.synced_folder '.', '/vagrant',
   #    disabled: true
@@ -85,6 +86,7 @@ Vagrant.configure('2') do |config|
   #    group: 'vagrant',
   #  create: true
   #end # file_sync
+
   #config.vm.provision :shell,
   #  env: {
   #    'DeOS_BOOT_PATH' => ENV['DeOS_BOOT_PATH'],
@@ -96,6 +98,7 @@ Vagrant.configure('2') do |config|
   #:args => ENV['DeOS_BOOT_ARGS_BOOTSTRAP']
   #config.vm.provision :unix_reboot
   #end # bitcoin
+
 end # Vagrant.configure('2') do |config|
 ```
 
