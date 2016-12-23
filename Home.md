@@ -3,6 +3,7 @@
 ## Rules
 
 ### Style
+
 * Use descriptive names for globals, short names for locals.
 * Be consistent.
 * Use active names for functions.
@@ -27,6 +28,7 @@
 * Clarify, don't confuse.
 
 ### Interfaces
+
 * Hide implementation details.
 * Choose a small orthogonal set of primitives.
 * Don't reach behind the user's back.
