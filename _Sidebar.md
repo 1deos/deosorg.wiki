@@ -14,7 +14,6 @@
 * [`.gitignore`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.gitignore)
 * [`.nvmrc`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.nvmrc)
 * [`.travis.yml`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.travis)
-
 * [`bootstrap.sh`](https://github.com/DeSantisInc/DeOS/wiki/Δ:bootstrap)
 
 * [`Makefile`](https://github.com/DeSantisInc/DeOS/wiki/Δ:Makefile)
