@@ -42,6 +42,8 @@ config:
     name: ENV['DeOS_VM_BOX']
   vm:
     name: DeVM
+ssh:
+  paranoid: 'true'
 plugins:
   reboot: ./src/vagrant/reboot
 ```
