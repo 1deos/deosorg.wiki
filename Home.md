@@ -1,26 +1,27 @@
 # ΔOS: Decentralized Operating System
+
 <table>
   <tbody>
     <tr>
     </tr>
     <tr>
       <td>
-          <h5>Table of Contents</h5>
-          <b>﹂</b> <a href="#terminology">
-          Terminology
-          </a><br>
-          <b>﹂</b> <a href="#security-principles-summary-chart">
-          Security Principles Summary Chart
-          </a><br>
-          <b>﹂</b> <a href="#performance-principles-summary-chart">
-          Performance Principles Summary Chart
-          </a><br>
-          <b>﹂</b> <a href="#bitcoin">
-          Bitcoin
-          </a><br>
-          <b>&nbsp;&nbsp;&nbsp;﹂</b> <a href="#data-structures">
-          Data Structures
-          </a><br>
+        <h5>Table of Contents</h5>
+        <b>﹂</b> <a href="#rules">
+        Rules
+        </a><br>
+        <b>&nbsp;&nbsp;&nbsp;﹂</b> <a href="#style">
+        Style
+        </a><br>
+        <b>&nbsp;&nbsp;&nbsp;﹂</b> <a href="#interfaces">
+        Interfaces
+        </a><br>
+        <b>&nbsp;&nbsp;&nbsp;﹂</b> <a href="#debugging">
+        Debugging
+        </a><br>
+        <b>&nbsp;&nbsp;&nbsp;﹂</b> <a href="#testing">
+        Testing
+        </a><br>
       </td>
     </tr>
   </tbody>
