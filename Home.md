@@ -46,3 +46,9 @@
 * Make the bug reproducible.
 * Divide and conquer.
 * Study the numerology of failures.
+* Display output to localize your search.
+* Write self-checking code.
+* Write a log file.
+* Draw a picture.
+* Use tools.
+* Keep records.
