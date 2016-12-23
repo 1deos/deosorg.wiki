@@ -121,3 +121,21 @@
 * Rewrite in a lower-level language.
 * Save space by using the smallest possible data type.
 * Don't store what you can easily recompute.
+
+### Portability
+
+* Stick to the standard.
+* Program in the mainstream.
+* Beware of language trouble spots.
+* Try several compilers.
+* Use standard libraries.
+* Use only features available everywhere.
+* Avoid conditional compilation.
+* Localize system dependencies in separate files.
+* Hide system dependencies behind interfaces.
+* Use text for data exchange.
+* Use a fixed byte order for data exchange.
+* Change the name if you change the specification.
+* Maintain compatibility with existing programs and data.
+* Don't assume ASCII.
+* Don't assume English.
