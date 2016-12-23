@@ -1,5 +1,7 @@
 # ΔOS: Decentralized Operating System
+
 ## Rules
+
 ### Style
 * Use descriptive names for globals, short names for locals.
 * Be consistent.
@@ -23,6 +25,7 @@
 * Don't comment bad code, rewrite it.
 * Don't contradict the code.
 * Clarify, don't confuse.
+
 ### Interfaces
 * Hide implementation details.
 * Choose a small orthogonal set of primitives.
