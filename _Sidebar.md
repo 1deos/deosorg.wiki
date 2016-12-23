@@ -7,7 +7,7 @@
 * __*boot*__
   - `init`
   - `python`
-* __[`.editorconfig`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.editorconfig)__
-* __[`.gitignore`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.gitignore)__
-* __[`.nvmrc`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.nvmrc)__
-* __[`.travis.yml`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.travis)__
+* [`.editorconfig`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.editorconfig)
+* [`.gitignore`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.gitignore)
+* [`.nvmrc`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.nvmrc)
+* [`.travis.yml`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.travis)
