@@ -98,3 +98,26 @@
 * Measure test coverage.
 * Automate regression testing.
 * Create self contained tests.
+
+### Performance
+
+* Automate timing measurements.
+* Use a profiler.
+* Concentrate on the hot spots.
+* Draw a picture.
+* Use a better algorithm or data structure.
+* Enable compiler optimizations.
+* Tune the code.
+* Don't optimize what doesn't matter.
+* Collect common subexpressions.
+* Replace expensive operations by cheap ones.
+* Unroll or eliminate loops.
+* Cache frequently-used values.
+* Write a special-purpose allocator.
+* Buffer input and output.
+* Handle special cases separately.
+* Precompute results.
+* Use approximate values.
+* Rewrite in a lower-level language.
+* Save space by using the smallest possible data type.
+* Don't store what you can easily recompute.
