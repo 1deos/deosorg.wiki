@@ -4,7 +4,7 @@
 ### __[[Home]]__
 
 ## ΔOS
-* __boot__
+* __*boot:*__
 * __[`.editorconfig`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.editorconfig)__
 * __[`.gitignore`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.gitignore)__
 * __[`.nvmrc`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.nvmrc)__
