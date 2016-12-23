@@ -23,3 +23,6 @@
 * Don't comment bad code, rewrite it.
 * Don't contradict the code.
 * Clarify, don't confuse.
+### Interfaces
+* Hide implementation details.
+* Choose a small orthogonal set of primitives.
