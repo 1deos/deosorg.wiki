@@ -6,26 +6,36 @@
 type: object
 required: [config, ssh, plugins]
 properties:
+
+
   config:
     type: object
     required: [box, vm]
     properties:
+
+
       box:
         type: object
         required: [check_update, name]
         properties:
           check_update: {type: string}
           name: {type: string}
+
+
       vm:
         type: object
         required: [name]
         properties:
           name: {type: string}
+
+
   ssh:
     type: object
     required: [paranoid]
     properties:
       paranoid: {type: string}
+
+
   plugins:
     type: object
     required: [reboot]
@@ -42,8 +52,10 @@ config:
     name: ENV['DeOS_VM_BOX']
   vm:
     name: DeVM
+
 ssh:
   paranoid: 'true'
+
 plugins:
   reboot: ./src/vagrant/reboot
 ```
