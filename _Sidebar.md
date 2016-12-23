@@ -1,7 +1,7 @@
 [[[https://pbs.twimg.com/profile_images/808815080351690752/yPERkc-j.jpg|alt="DeSantisInc"|height=210px|width=210px]]](https://www.desantisinc.com)
 
 # Knowledge Base
-### __[[Home]]__
+### [[Home]]
 
 ## ΔOS
 * __boot__
