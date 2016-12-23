@@ -4,9 +4,11 @@
 ### __[[Home]]__
 
 ## ΔOS
-* __*boot*__
-  - [`init`](https://github.com/DeSantisInc/DeOS/wiki/Δ:boot:init)
-  - [`python`](https://github.com/DeSantisInc/DeOS/wiki/Δ:boot:python)
+* __boot__
+  - [`init.lz`](https://github.com/DeSantisInc/DeOS/wiki/Δ:boot:init)
+  - [`python.lz`](https://github.com/DeSantisInc/DeOS/wiki/Δ:boot:python)
+* __src__
+  - [`example.sh`](https://github.com/DeSantisInc/DeOS/wiki/Δ:src:example)
 * [`.editorconfig`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.editorconfig)
 * [`.gitignore`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.gitignore)
 * [`.nvmrc`](https://github.com/DeSantisInc/DeOS/wiki/Δ:.nvmrc)
