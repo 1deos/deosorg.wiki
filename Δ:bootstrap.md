@@ -1,4 +1,4 @@
-# `var/build/bootstrap.sh`
+# `bootstrap.sh`
 
 ## Schema
 
