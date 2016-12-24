@@ -489,7 +489,7 @@ endif
     @ (mv src/web/docs docs/web)
     @ (mv src/web/LICENSE.txt docs/web/LICENSE.txt)
     @ (mv src/web/ChangeLog.txt docs/web/ChangeLog.txt)
-    @ (cp src/web/README.md docs/web/README.md)
+    @ (mv src/web/README.md docs/web/README.md)
     @ (Δ(data['webpy']['hook']['post']))
     @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1")
 else
