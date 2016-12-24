@@ -442,6 +442,8 @@ ifeq ($(HOSTOS),$(ISMAC))
     cd src/blockstack-cli && rm -rf .git
     -cd docs && rm -rf blockstack-cli
     mv src/blockstack-cli/docs docs/blockstack-cli
+    -cd tools && rm -rf blockstack-cli
+    mv src/blockstack-cli/tools tools/blockstack-cli
 endif
 
 
