@@ -246,6 +246,7 @@ else
     @Δ(data['all']['else:host'])
 endif
 
+
 vm:
 ifeq ($(HOSTOS),$(IS_MAC))
     @$(PRINTM) cyan $@ start
