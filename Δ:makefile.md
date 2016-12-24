@@ -463,6 +463,8 @@ ifeq ($(HOSTOS),$(ISMAC))
     -cd src && rm -rf pypreprocessor
     cd src && git clone git@github.com:evanplaice/pypreprocessor.git
     cd src/pypreprocessor && rm -rf .git
+    -cd tests/pypreprocessor && rm test.py
+    mv src/pypreprocessor/test.py tests/pypreprocessor/test.py
 endif
 
 
