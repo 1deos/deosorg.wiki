@@ -258,7 +258,7 @@ wikiup:
 
 ## Template
 
-```makefile
+```sh
 Δ with (data=None)
 
 export MAKEFLAGS=Δ(data['makeflags'])
@@ -316,15 +316,17 @@ wikiup:
 ifeq ($(HOSTOS),$(IS_MAC))
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
     @Δ(data['wikiup']['hook']['pre'])
-    @-rm -rf var/wiki/
-    @cd var/ && git clone git@github.com:DeSantisInc/DeOS.wiki.git wiki
-    @cp meta/* var/wiki/
-    @-cd var/wiki/ && git add .
-    @-cd var/wiki/ && git commit -S -m "wiki: update"
-    @-cd var/wiki/ && git push
-    @-rm -rf var/wiki/
-    @cd var/ && git clone git@github.com:DeSantisInc/DeOS.wiki.git wiki
-    @rm -rf var/wiki/.git/
+    @
+    @-(rm -rf var/wiki/)
+    @ (cd var/ && git clone git@github.com:DeSantisInc/DeOS.wiki.git wiki)
+    @ (cp meta/* var/wiki/)
+    @-(cd var/wiki/ && git add .)
+    @-(cd var/wiki/ && git commit -S -m "wiki: update")
+    @-(cd var/wiki/ && git push)
+    @-(rm -rf var/wiki/)
+    @ (cd var/ && git clone git@github.com:DeSantisInc/DeOS.wiki.git wiki)
+    @ (rm -rf var/wiki/.git/)
+    @
     @Δ(data['wikiup']['hook']['post'])
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
 else
@@ -336,17 +338,17 @@ cache:
 ifeq ($(HOSTOS),$(IS_MAC))
 ifeq ($(SETCACHE),$(IS_TRUE))
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @
     @Δ(data['cache']['hook']['pre'])
-    @-rm -rf .cache/webpy/
-    @cd .cache && git clone git@github.com:webpy/webpy.git
-    @cd .cache && tar -cvzf webpy.tar.gz webpy/*
-    @rm -rf .cache/webpy/
     @
-    @-rm -rf .cache/hyper/
-    @cd .cache && git clone git@github.com:zeit/hyper.git
-    @cd .cache && tar -cvzf hyper.tar.gz hyper/*
-    @rm -rf .cache/hyper/
+    @-(rm -rf .cache/webpy/)
+    @ (cd .cache && git clone git@github.com:webpy/webpy.git)
+    @ (cd .cache && tar -cvzf webpy.tar.gz webpy/*)
+    @ (rm -rf .cache/webpy/)
+    @
+    @-(rm -rf .cache/hyper/)
+    @ (cd .cache && git clone git@github.com:zeit/hyper.git)
+    @ (cd .cache && tar -cvzf hyper.tar.gz hyper/*)
+    @ (rm -rf .cache/hyper/)
     @
     @Δ(data['cache']['hook']['post'])
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
@@ -375,9 +377,11 @@ endif
 terminal:
 ifeq ($(HOSTOS),$(IS_MAC))
     @Δ(data['terminal']['hook']['pre'])
-    @-rm -rf app/terminal
-    @cd app/ && git clone git@github.com:zeit/hyper.git terminal
-    @rm -rf app/terminal/.git/ app/terminal/.github/
+    @
+    @-(rm -rf app/terminal)
+    @ (cd app/ && git clone git@github.com:zeit/hyper.git terminal)
+    @ (rm -rf app/terminal/.git/ app/terminal/.github/)
+    @
     @Δ(data['terminal']['hook']['post'])
 else
     @Δ(data['terminal']['else:host'])
