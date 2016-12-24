@@ -458,6 +458,10 @@ ifeq ($(HOSTOS),$(ISMAC))
     -cd tests/blockstack && rm -rf blockstack_registrar
     mv src/blockstack/blockstack-cli/blockstack_registrar/tests tests/blockstack/blockstack_registrar
 
+    -rm -rf src/blockstack/virtualchain
+    cd src/blockstack && git clone git@github.com:blockstack/virtualchain.git
+    rm -rf src/blockstack/virtualchain/.git
+
     -cd src/blockstack && rm -rf pybitcoin
     cd src/blockstack && git clone git@github.com:blockstack/pybitcoin.git
     cd src/blockstack/pybitcoin && rm -rf .git
