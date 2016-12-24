@@ -431,7 +431,7 @@ endif
 
 pycpp:
 ifeq ($(HOSTOS),$(ISMAC))
-    cd src && git@github.com:evanplaice/pypreprocessor.git
+    cd src && git clone git@github.com:evanplaice/pypreprocessor.git
 endif
 
 
