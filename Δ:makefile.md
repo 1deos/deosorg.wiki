@@ -353,10 +353,6 @@ ifeq ($(HOSTOS),$(ISMAC))
     @
     Δfor action in data['vm']['do']: Δ(action)
     @
-    @-([   -d "$(BASEDIR)/.vagrant/" ] && vagrant destroy DeVM --force)
-    @-([   -d "$(BASEDIR)/.vagrant/" ] && rm -rf $(BASEDIR)/.vagrant/)
-    @ ([ ! -d "$(BASEDIR)/.vagrant/" ] && $(SPINNER) $(UPCMD))
-    @
     @ (Δ(data['vm']['hook']['printm']['post']))
     @ (Δ(data['vm']['hook']['logger']['post']))
 else
