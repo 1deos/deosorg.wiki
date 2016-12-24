@@ -461,6 +461,13 @@ ifeq ($(HOSTOS),$(ISMAC))
     -rm -rf src/blockstack/keylib
     cd src/blockstack && git clone git@github.com:blockstack/keylib-py.git keylib
     rm -rf src/blockstack/keylib/.git
+    -rm -rf docs/blockstack/keylib
+    mkdir docs/blockstack/keylib
+    mv src/blockstack/keylib/LICENSE docs/blockstack/keylib/LICENSE
+    mv src/blockstack/keylib/README.md docs/blockstack/keylib/README.md
+    -rm -rf tests/blockstack/keylib
+    mkdir tests/blockstack/keylib
+
 
     -rm -rf src/blockstack/virtualchain
     cd src/blockstack && git clone git@github.com:blockstack/virtualchain.git
