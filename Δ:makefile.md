@@ -265,7 +265,7 @@ lint:
   else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 meta:
-  test:
+  make:
   - one
   - two
   - three
@@ -445,7 +445,7 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @
     @ (sh bootstrap.sh)
     @ (python src/hello.py)
-    Δfor var in range(0, 10): @#(Δ(var))
+    Δfor item in data['meta']['make']: @#($(MAKE) Δ(item))
     @ ($(MAKE) cache)
     @ ($(MAKE) wiki)
     @ ($(MAKE) webpy)
