@@ -226,7 +226,7 @@ vm:
   - '@-([   -d "$(BASEDIR)/.vagrant/" ] && rm -rf $(BASEDIR)/.vagrant/)'
   - '@ ([ ! -d "$(BASEDIR)/.vagrant/" ] && $(SPINNER) $(UPCMD))'
   else:
-    host: "@(echo \"'make $@' isn't yet supported on $(HOSTOS).\")"
+    host: "@ (echo \"'make $@' isn't yet supported on $(HOSTOS).\")"
 
 bips:
   hook:
