@@ -189,7 +189,7 @@ build:
   hook:
     pre: $(PRINTM) yellow $@ start
     post: $(PRINTM) yellow $@ stop
-  else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
+  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 cache:
   hook:
@@ -465,13 +465,11 @@ endif
 
 build:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @ Δ(data['build']['hook']['pre'])
-    @
+    @ (Δ(data['build']['hook']['pre']))
     @ ([ ! -d ".deos" ] && $(DeOS_ADD_DOTDEOS) || echo "$@:else")
-    @
-    @ Δ(data['build']['hook']['post'])
+    @ (Δ(data['build']['hook']['post']))
 else
-    @ Δ(data['build']['else:host'])
+    @ (Δ(data['build']['else:host']))
 endif
 
 
