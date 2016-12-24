@@ -43,25 +43,7 @@ properties:
 
   bips:
     type: object
-    required: [hook, 'else:host']
-    properties:
-      else:host: {type: string}
-      hook:
-        type: object
-        required: [logger, printm]
-        properties:
-          logger:
-            type: object
-            required: [pre, post]
-            properties:
-              pre: {type: string}
-              post: {type: string}
-          printm:
-            type: object
-            required: [pre, post]
-            properties:
-              pre: {type: string}
-              post: {type: string}
+    required: [hook, if, else]
 
   build:
     type: object
@@ -211,13 +193,26 @@ vm:
 
 bips:
   hook:
-    logger:
-      pre: '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"'
-      post: '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"'
-    printm:
-      pre: $(PRINTM) magenta $@ start
-      post: $(PRINTM) magenta $@ stop
-  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
+    pre:
+      do:
+      - '@ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")'
+      - '@ ($(PRINTM) magenta $@ start)'
+    post:
+      do:
+      - '@ ($(PRINTM) magenta $@ stop)'
+      - '@ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1")'
+  if:
+    host:
+      is:
+        mac:
+          do:
+          - '@-(rm -rf doc/bips)'
+          - '@ (cd doc && git clone $(DeOS_GIT_REPO_BIPS))'
+          - '@ (rm -rf doc/bips/.git)'
+  else:
+    host:
+      do:
+      - "@ (echo \"'make $@' isn't yet supported on $(HOSTOS).\")"
 
 build:
   hook:
@@ -302,7 +297,7 @@ wikiup:
 
 ## Template
 
-```makefile
+```sh
 Δ with (data=None)
 
 export MAKEFLAGS=Δ(data['makeflags'])
@@ -389,15 +384,11 @@ endif
 
 bips:
 ifeq ($(HOSTOS),$(ISMAC))
-    @ (Δ(data['bips']['hook']['logger']['pre']))
-    @ (Δ(data['bips']['hook']['printm']['pre']))
-    @-(rm -rf doc/bips)
-    @ (cd doc && git clone $(DeOS_GIT_REPO_BIPS))
-    @ (rm -rf doc/bips/.git)
-    @ (Δ(data['bips']['hook']['printm']['post']))
-    @ (Δ(data['bips']['hook']['logger']['post']))
+    Δfor action in data['bips']['hook']['pre']['do']: Δ(action)
+    Δfor action in data['bips']['if']['host']['is']['mac']['do']: Δ(action)
+    Δfor action in data['bips']['hook']['post']['do']: Δ(action)
 else
-    @ (Δ(data['bips']['else:host']))
+    Δfor action in data['bips']['else']['host']['do']: Δ(action)
 endif
 
 
