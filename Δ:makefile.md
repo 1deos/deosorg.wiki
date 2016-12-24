@@ -219,7 +219,7 @@ wikiup:
 
 ## Template
 
-```makefile
+```sh
 Δ with (data=None)
 
 export MAKEFLAGS=Δ(data['makeflags'])
@@ -246,6 +246,13 @@ else
     @Δ(data['all']['else:host'])
 endif
 
+vm:
+ifeq ($(HOSTOS),$(IS_MAC))
+    @$(PRINTM) cyan $@ start
+    [ ! -d $(BASEDIR)/.vagrant/ ]\
+    && $(SPINNER) vagrant up --provider virtualbox
+    @$(PRINTM) cyan $@ stop
+endif
 
 wiki:
 ifeq ($(HOSTOS),$(IS_MAC))
