@@ -226,7 +226,7 @@ terminal:
   hook:
     pre: $(PRINTM) cyan $@ start
     post: $(PRINTM) cyan $@ stop
-  else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
+  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 venv:
   hook:
@@ -358,11 +358,9 @@ bips:
 ifeq ($(HOSTOS),$(IS_MAC))
     @ (Δ(data['bips']['hook']['logger']['pre']))
     @ (Δ(data['bips']['hook']['printm']['pre']))
-    @
     @-(rm -rf doc/bips)
     @ (cd doc && git clone $(DeOS_GIT_REPO_BIPS))
     @ (rm -rf doc/bips/.git)
-    @
     @ (Δ(data['bips']['hook']['printm']['post']))
     @ (Δ(data['bips']['hook']['logger']['post']))
 else
@@ -372,15 +370,13 @@ endif
 
 terminal:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @ Δ(data['terminal']['hook']['pre'])
-    @
+    @ (Δ(data['terminal']['hook']['pre']))
     @-(rm -rf app/terminal)
     @ (cd app && git clone $(DeOS_GIT_REPO_HYPER) terminal)
     @ (rm -rf app/terminal/.git app/terminal/.github)
-    @
-    @ Δ(data['terminal']['hook']['post'])
+    @ (Δ(data['terminal']['hook']['post']))
 else
-    @ Δ(data['terminal']['else:host'])
+    @ (Δ(data['terminal']['else:host']))
 endif
 
 
