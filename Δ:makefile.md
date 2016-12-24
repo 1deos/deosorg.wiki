@@ -440,13 +440,13 @@ ifeq ($(HOSTOS),$(ISMAC))
     -cd src && rm -rf blockstack-cli
     cd src && git clone git@github.com:blockstack/blockstack-cli.git
     cd src/blockstack-cli && rm -rf .git
-    -cd docs && rm -rf blockstack-cli
-    mv src/blockstack-cli/docs docs/blockstack-cli
-    -cd tools && rm -rf blockstack-cli
-    mv src/blockstack-cli/tools tools/blockstack-cli
-    -cd tests && rm -rf blockstack-cli
-    cd tests && mkdir blockstack-cli
-    mv src/blockstack-cli/unit_tests.py tests/blockstack-cli/unit_tests.py
+    -cd docs && rm -rf blockstack_client
+    mv src/blockstack-cli/docs docs/blockstack_client
+    -cd tools && rm -rf blockstack_client
+    mv src/blockstack-cli/tools tools/blockstack_client
+    -cd tests && rm -rf blockstack_client
+    cd tests && mkdir blockstack_client
+    mv src/blockstack-cli/unit_tests.py tests/blockstack_client/unit_tests.py
 endif
 
 
