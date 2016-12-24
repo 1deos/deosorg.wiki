@@ -467,6 +467,13 @@ ifeq ($(HOSTOS),$(ISMAC))
     -cd tests/blockstack && rm -rf pybitcoin
     mv src/blockstack/pybitcoin/tests tests/blockstack/pybitcoin
     mv src/blockstack/pybitcoin/unit_tests.py tests/blockstack/pybitcoin/unit_tests.py
+    -cd docs/blockstack && rm -rf pybitcoin
+    mkdir docs/blockstack/pybitcoin
+    mv src/blockstack/pybitcoin/AUTHORS docs/blockstack/pybitcoin/AUTHORS
+    mv src/blockstack/pybitcoin/DEPRECATED.md docs/blockstack/pybitcoin/DEPRECATED.md
+    mv src/blockstack/pybitcoin/LICENSE docs/blockstack/pybitcoin/LICENSE
+    mv src/blockstack/pybitcoin/README.md docs/blockstack/pybitcoin/README.md
+    mv src/blockstack/pybitcoin/MANIFEST.in docs/blockstack/pybitcoin/MANIFEST.in
 endif
 
 
