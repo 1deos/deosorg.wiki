@@ -249,7 +249,6 @@ meta:
   - webpy
   - terminal
   - bips
-  - blockstack
   - pycpp
   hook:
     logger:
