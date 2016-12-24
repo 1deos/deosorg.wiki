@@ -239,7 +239,7 @@ webpy:
     pre: $(PRINTM) magenta $@ start
     post: $(PRINTM) magenta $@ stop
   if:repo;is:cached: (cp .cache/webpy.tar.gz src/web.tar.gz && gunzip src/web.tar.gz && cd src && tar -xvf web.tar && mv webpy web)
-  else:repo: (cd src/ && git clone $(DeOS_GIT_REPO_WEB) web)
+  else:repo: (cd src && git clone $(DeOS_GIT_REPO_WEB) web)
   else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
 
 wiki:
@@ -258,7 +258,7 @@ wikiup:
 
 ## Template
 
-```makefile
+```sh
 Δ with (data=None)
 
 export MAKEFLAGS=Δ(data['makeflags'])
@@ -305,9 +305,9 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
     @ Δ(data['wiki']['hook']['pre'])
     @
-    @-(rm -rf var/wiki/)
-    @ (cd var/ && git clone $(DeOS_GIT_REPO_WIKI) wiki)
-    @ (rm -rf var/wiki/.git/)
+    @-(rm -rf var/wiki)
+    @ (cd var && git clone $(DeOS_GIT_REPO_WIKI) wiki)
+    @ (rm -rf var/wiki/.git)
     @
     @ Δ(data['wiki']['hook']['post'])
     @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
@@ -321,15 +321,15 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
     @ Δ(data['wikiup']['hook']['pre'])
     @
-    @-(rm -rf var/wiki/)
-    @ (cd var/ && git clone $(DeOS_GIT_REPO_WIKI) wiki)
-    @ (cp meta/* var/wiki/)
-    @-(cd var/wiki/ && git add .)
-    @-(cd var/wiki/ && git commit -S -m "wiki: update")
-    @-(cd var/wiki/ && git push)
-    @-(rm -rf var/wiki/)
-    @ (cd var/ && git clone $(DeOS_GIT_REPO_WIKI) wiki)
-    @ (rm -rf var/wiki/.git/)
+    @-(rm -rf var/wiki)
+    @ (cd var && git clone $(DeOS_GIT_REPO_WIKI) wiki)
+    @ (cp meta/* var/wiki)
+    @-(cd var/wiki && git add .)
+    @-(cd var/wiki && git commit -S -m "wiki: update")
+    @-(cd var/wiki && git push)
+    @-(rm -rf var/wiki)
+    @ (cd var && git clone $(DeOS_GIT_REPO_WIKI) wiki)
+    @ (rm -rf var/wiki/.git)
     @
     @ Δ(data['wikiup']['hook']['post'])
     @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
@@ -344,15 +344,15 @@ ifeq ($(SETCACHE),$(IS_TRUE))
     @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
     @ Δ(data['cache']['hook']['pre'])
     @
-    @-(rm -rf .cache/webpy/)
+    @-(rm -rf .cache/webpy)
     @ (cd .cache && git clone $(DeOS_GIT_REPO_WEB))
     @ (cd .cache && tar -cvzf webpy.tar.gz webpy/*)
-    @ (rm -rf .cache/webpy/)
+    @ (rm -rf .cache/webpy)
     @
-    @-(rm -rf .cache/hyper/)
+    @-(rm -rf .cache/hyper)
     @ (cd .cache && git clone $(DeOS_GIT_REPO_HYPER))
     @ (cd .cache && tar -cvzf hyper.tar.gz hyper/*)
-    @ (rm -rf .cache/hyper/)
+    @ (rm -rf .cache/hyper)
     @
     @ Δ(data['cache']['hook']['post'])
     @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
@@ -368,8 +368,8 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @ (Δ(data['bips']['hook']['printm']['pre']))
     @
     @-(rm -rf doc/bips)
-    @ (cd doc/ && git clone $(DeOS_GIT_REPO_BIPS))
-    @ (rm -rf doc/bips/.git/)
+    @ (cd doc && git clone $(DeOS_GIT_REPO_BIPS))
+    @ (rm -rf doc/bips/.git)
     @
     @ (Δ(data['bips']['hook']['printm']['post']))
     @ (Δ(data['bips']['hook']['logger']['post']))
@@ -383,8 +383,8 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @ Δ(data['terminal']['hook']['pre'])
     @
     @-(rm -rf app/terminal)
-    @ (cd app/ && git clone $(DeOS_GIT_REPO_HYPER) terminal)
-    @ (rm -rf app/terminal/.git/ app/terminal/.github/)
+    @ (cd app && git clone $(DeOS_GIT_REPO_HYPER) terminal)
+    @ (rm -rf app/terminal/.git app/terminal/.github)
     @
     @ Δ(data['terminal']['hook']['post'])
 else
@@ -426,11 +426,11 @@ ifeq ($(USECACHE),$(IS_TRUE))
 else
     @ (cd src/ && git clone $(DeOS_GIT_REPO_WEB) web)
 endif
-    @ (rm -rf src/web/.git/)
+    @ (rm -rf src/web/.git)
     @-(rm src/web/.gitignore)
     @-(rm src/web/.travis.yml)
-    @ (mv src/web/test/ test/web/)
-    @ (mv src/web/docs/ doc/web/)
+    @ (mv src/web/test test/web)
+    @ (mv src/web/docs doc/web)
     @
     @ Δ(data['webpy']['hook']['post'])
     @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
