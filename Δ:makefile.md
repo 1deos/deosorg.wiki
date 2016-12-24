@@ -265,6 +265,13 @@ lint:
   else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 meta:
+  test:
+  - one
+  - two
+  - three
+  - four
+  - five
+  - six
   hook:
     logger:
       pre: '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"'
