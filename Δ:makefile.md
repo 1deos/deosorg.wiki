@@ -312,9 +312,8 @@ endif
 
 wikiup:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @ Δ(data['wikiup']['hook']['pre'])
-    @
+    @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")
+    @ (Δ(data['wikiup']['hook']['pre']))
     @-(rm -rf var/wiki)
     @ (cd var && git clone $(DeOS_GIT_REPO_WIKI) wiki)
     @ (cp meta/* var/wiki)
@@ -324,11 +323,10 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @-(rm -rf var/wiki)
     @ (cd var && git clone $(DeOS_GIT_REPO_WIKI) wiki)
     @ (rm -rf var/wiki/.git)
-    @
-    @ Δ(data['wikiup']['hook']['post'])
-    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
+    @ (Δ(data['wikiup']['hook']['post']))
+    @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1")
 else
-    @ Δ(data['wikiup']['else:host'])
+    @ (Δ(data['wikiup']['else:host']))
 endif
 
 
