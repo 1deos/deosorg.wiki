@@ -266,12 +266,11 @@ lint:
 
 meta:
   make:
-  - one
-  - two
-  - three
-  - four
-  - five
-  - six
+  - cache
+  - wiki
+  - webpy
+  - terminal
+  - bips
   hook:
     logger:
       pre: '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"'
@@ -445,12 +444,12 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @
     @ (sh bootstrap.sh)
     @ (python src/hello.py)
-    Δfor item in data['meta']['make']: @#($(MAKE) Δ(item))
     @ ($(MAKE) cache)
     @ ($(MAKE) wiki)
     @ ($(MAKE) webpy)
     @ ($(MAKE) terminal)
     @ ($(MAKE) bips)
+    Δfor cmd in data['meta']['make']: @#($(MAKE) Δ(cmd))
     @-($(MAKE) wikiup)
     @
     @ (Δ(data['meta']['hook']['printm']['post']))
