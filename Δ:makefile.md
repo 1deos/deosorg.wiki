@@ -239,7 +239,7 @@ webpy:
     pre: $(PRINTM) magenta $@ start
     post: $(PRINTM) magenta $@ stop
   if:repo;is:cached: (cp .cache/webpy.tar.gz src/web.tar.gz && gunzip src/web.tar.gz && cd src && tar -xvf web.tar && mv webpy web)
-  else:repo: (cd src/ && git clone git@github.com:webpy/webpy.git web)
+  else:repo: (cd src/ && git clone $(DeOS_GIT_REPO_WEB) web)
   else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
 
 wiki:
@@ -368,7 +368,7 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @ (Δ(data['bips']['hook']['printm']['pre']))
     @
     @-(rm -rf doc/bips)
-    @ (cd doc/ && git clone git@github.com:bitcoin/bips.git)
+    @ (cd doc/ && git clone $(DeOS_GIT_REPO_BIPS))
     @ (rm -rf doc/bips/.git/)
     @
     @ (Δ(data['bips']['hook']['printm']['post']))
