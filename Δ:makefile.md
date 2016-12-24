@@ -429,6 +429,14 @@ else
 endif
 
 
+blockstack:
+ifeq ($(HOSTOS),$(ISMAC))
+    -cd src && rm -rf blockstack-cli
+    cd src && git clone git@github.com:blockstack/blockstack-cli.git
+    cd src/blockstack-cli && rm -rf .git
+endif
+
+
 pycpp:
 ifeq ($(HOSTOS),$(ISMAC))
     -cd src && rm -rf pypreprocessor
