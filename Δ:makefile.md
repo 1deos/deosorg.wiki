@@ -322,6 +322,7 @@ endif
 
 meta:
 ifeq ($(HOSTOS),$(IS_MAC))
+    @$(LOGGER) "DEBUG" "$(HOSTOS) : make : $@ : 0"
     @Δ(data['meta']['hook']['pre'])
     sh bootstrap.sh
     python src/hello.py
@@ -332,6 +333,7 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @$(MAKE) bips
     @-$(MAKE) wikiup
     @Δ(data['meta']['hook']['post'])
+    @$(LOGGER) "DEBUG" "$(HOSTOS) : make : $@ : 0"
 else
     @Δ(data['meta']['else:host'])
 endif
