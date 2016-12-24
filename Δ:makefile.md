@@ -137,8 +137,8 @@ all:
   hook:
     pre: echo && $(PRINTM) cyan $@ start
     post: $(PRINTM) cyan $@ stop && echo
-  if:host;is:mac: (python src/hello.py)
-  else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
+  if:host;is:mac: python src/hello.py
+  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 bips:
   hook:
@@ -219,7 +219,7 @@ wikiup:
 
 ## Template
 
-```makefile
+```sh
 Δ with (data=None)
 
 export MAKEFLAGS=Δ(data['makeflags'])
@@ -233,19 +233,13 @@ include .deosrc
 
 all: #clean install build venv lint
 ifeq ($(HOSTOS),$(IS_MAC))
-    @
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @Δ(data['all']['hook']['pre'])
-    @
-    @Δ(data['all']['if:host;is:mac'])
-    @
-    @Δ(data['all']['hook']['post'])
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
-    @
+    @($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")
+    @(Δ(data['all']['hook']['pre']))
+    @(Δ(data['all']['if:host;is:mac']))
+    @(Δ(data['all']['hook']['post']))
+    @($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1")
 else
-    @
-    @Δ(data['all']['else:host'])
-    @
+    @(Δ(data['all']['else:host']))
 endif
 
 
