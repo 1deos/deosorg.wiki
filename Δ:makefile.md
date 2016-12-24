@@ -448,6 +448,8 @@ ifeq ($(HOSTOS),$(ISMAC))
 
     -cd tools/blockstack && rm -rf blockstack_client
     mv src/blockstack/blockstack-cli/tools tools/blockstack/blockstack_client
+    -cd tools/blockstack && rm -rf blockstack_registrar
+    mv src/blockstack/blockstack-cli/blockstack_registrar/tools tools/blockstack/blockstack_registrar
 
     -cd tests/blockstack && rm -rf blockstack_client
     cd tests/blockstack && mkdir blockstack_client
