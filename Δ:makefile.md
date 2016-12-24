@@ -215,8 +215,8 @@ vm:
   hook:
     pre:
       do:
-      - '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"'
       - '$(PRINTM) cyan $@ start'
+      - '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"'
     post:
       do:
       - '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"'
