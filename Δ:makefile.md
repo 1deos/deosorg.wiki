@@ -465,6 +465,7 @@ ifeq ($(HOSTOS),$(ISMAC))
     mkdir docs/blockstack/virtualchain
     mv src/blockstack/virtualchain/LICENSE docs/blockstack/virtualchain/LICENSE
     mv src/blockstack/virtualchain/README.md docs/blockstack/virtualchain/README.md
+    mv src/blockstack/virtualchain/virtualchain/impl_ref docs/blockstack/virtualchain/impl_ref
 
     -cd src/blockstack && rm -rf pybitcoin
     cd src/blockstack && git clone git@github.com:blockstack/pybitcoin.git
