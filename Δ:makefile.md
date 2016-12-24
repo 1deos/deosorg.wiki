@@ -350,7 +350,7 @@ ifeq ($(SETCACHE),$(IS_TRUE))
     @ (rm -rf .cache/webpy/)
     @
     @-(rm -rf .cache/hyper/)
-    @ (cd .cache && git clone git@github.com:zeit/hyper.git)
+    @ (cd .cache && git clone $(DeOS_GIT_REPO_HYPER))
     @ (cd .cache && tar -cvzf hyper.tar.gz hyper/*)
     @ (rm -rf .cache/hyper/)
     @
@@ -383,7 +383,7 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @ Δ(data['terminal']['hook']['pre'])
     @
     @-(rm -rf app/terminal)
-    @ (cd app/ && git clone git@github.com:zeit/hyper.git terminal)
+    @ (cd app/ && git clone $(DeOS_GIT_REPO_HYPER) terminal)
     @ (rm -rf app/terminal/.git/ app/terminal/.github/)
     @
     @ Δ(data['terminal']['hook']['post'])
