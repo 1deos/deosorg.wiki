@@ -195,7 +195,7 @@ cache:
   hook:
     pre: $(PRINTM) magenta $@ start
     post: $(PRINTM) magenta $@ stop
-  else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
+  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 clean:
   hook:
@@ -220,7 +220,7 @@ meta:
   hook:
     pre: $(PRINTM) yellow $@ start
     post: $(PRINTM) yellow $@ stop
-  else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
+  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 terminal:
   hook:
@@ -331,24 +331,21 @@ endif
 cache:
 ifeq ($(HOSTOS),$(IS_MAC))
 ifeq ($(SETCACHE),$(IS_TRUE))
-    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @ Δ(data['cache']['hook']['pre'])
-    @
+    @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")
+    @ (Δ(data['cache']['hook']['pre']))
     @-(rm -rf .cache/webpy)
     @ (cd .cache && git clone $(DeOS_GIT_REPO_WEB))
     @ (cd .cache && tar -cvzf webpy.tar.gz webpy/*)
     @ (rm -rf .cache/webpy)
-    @
     @-(rm -rf .cache/hyper)
     @ (cd .cache && git clone $(DeOS_GIT_REPO_HYPER))
     @ (cd .cache && tar -cvzf hyper.tar.gz hyper/*)
     @ (rm -rf .cache/hyper)
-    @
-    @ Δ(data['cache']['hook']['post'])
-    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
+    @ (Δ(data['cache']['hook']['post']))
+    @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1")
 endif
 else
-    @ Δ(data['cache']['else:host'])
+    @ (Δ(data['cache']['else:host']))
 endif
 
 
