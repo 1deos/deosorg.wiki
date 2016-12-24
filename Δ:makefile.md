@@ -399,9 +399,8 @@ endif
 
 webpy:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @ Δ(data['webpy']['hook']['pre'])
-    @
+    @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")
+    @ (Δ(data['webpy']['hook']['pre']))
     @-(rm -rf src/web/)
 ifeq ($(USECACHE),$(IS_TRUE))
     @-(rm src/web.tar)
@@ -415,9 +414,8 @@ endif
     @-(rm src/web/.travis.yml)
     @ (mv src/web/test test/web)
     @ (mv src/web/docs doc/web)
-    @
-    @ Δ(data['webpy']['hook']['post'])
-    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
+    @ (Δ(data['webpy']['hook']['post']))
+    @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1")
 else
     @ Δ(data['webpy']['else:host'])
 endif
