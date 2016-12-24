@@ -58,9 +58,24 @@ properties:
   bips:
     type: object
     required: [hook, 'else:host']
-    hook:
-      type: object
-      required: [pre, post]
+    properties:
+      else:host: {type: string}
+      hook:
+        type: object
+        required: [logger, printm]
+        properties:
+          logger:
+            type: object
+            required: [pre, post]
+            properties:
+              pre: {type: string}
+              post: {type: string}
+          printm:
+            type: object
+            required: [pre, post]
+            properties:
+              pre: {type: string}
+              post: {type: string}
 
   build:
     type: object
@@ -162,9 +177,13 @@ all:
 
 bips:
   hook:
-    pre: $(PRINTM) magenta $@ start
-    post: $(PRINTM) magenta $@ stop
-  else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
+    logger:
+      pre: '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"'
+      post: '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"'
+    printm:
+      pre: $(PRINTM) magenta $@ start
+      post: $(PRINTM) magenta $@ stop
+  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 build:
   hook:
@@ -267,9 +286,11 @@ vm:
 ifeq ($(HOSTOS),$(IS_MAC))
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
     @$(PRINTM) cyan $@ start
+    @
     @-([   -d "$(BASEDIR)/.vagrant/" ] && vagrant destroy DeVM --force)
     @-([   -d "$(BASEDIR)/.vagrant/" ] && rm -rf $(BASEDIR)/.vagrant/)
     @ ([ ! -d "$(BASEDIR)/.vagrant/" ] && $(SPINNER) $(UPCMD))
+    @
     @$(PRINTM) cyan $@ stop
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
 else
@@ -334,15 +355,17 @@ endif
 
 bips:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @Δ(data['bips']['hook']['pre'])
-    @-rm -rf doc/bips
-    @cd doc/ && git clone git@github.com:bitcoin/bips.git
-    @rm -rf doc/bips/.git/
-    @Δ(data['bips']['hook']['post'])
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
+    @(Δ(data['bips']['hook']['logger']['pre']))
+    @(Δ(data['bips']['hook']['printm']['pre']))
+    @
+    @-(rm -rf doc/bips)
+    @ (cd doc/ && git clone git@github.com:bitcoin/bips.git)
+    @ (rm -rf doc/bips/.git/)
+    @
+    @(Δ(data['bips']['hook']['printm']['post']))
+    @(Δ(data['bips']['hook']['logger']['post']))
 else
-    @Δ(data['bips']['else:host'])
+    @(Δ(data['bips']['else:host']))
 endif
 
 
