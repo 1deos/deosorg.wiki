@@ -246,7 +246,7 @@ wiki:
   hook:
     pre: $(PRINTM) cyan $@ start
     post: $(PRINTM) cyan $@ stop
-  else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
+  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 wikiup:
   hook:
@@ -298,17 +298,15 @@ endif
 
 wiki:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @ Δ(data['wiki']['hook']['pre'])
-    @
+    @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")
+    @ (Δ(data['wiki']['hook']['pre']))
     @-(rm -rf var/wiki)
     @ (cd var && git clone $(DeOS_GIT_REPO_WIKI) wiki)
     @ (rm -rf var/wiki/.git)
-    @
-    @ Δ(data['wiki']['hook']['post'])
-    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
+    @ (Δ(data['wiki']['hook']['post']))
+    @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1")
 else
-    @ Δ(data['wiki']['else:host'])
+    @ (Δ(data['wiki']['else:host']))
 endif
 
 
