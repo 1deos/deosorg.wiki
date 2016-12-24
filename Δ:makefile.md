@@ -458,6 +458,11 @@ ifeq ($(HOSTOS),$(ISMAC))
     -cd tests/blockstack && rm -rf blockstack_registrar
     mv src/blockstack/blockstack-cli/blockstack_registrar/tests tests/blockstack/blockstack_registrar
 
+    -rm -rf src/blockstack/keychain
+    -rm -rf src/blockstack/keychain-manager
+    cd src/blockstack && git clone git@github.com:blockstack/keychain-manager-py.git keychain
+    rm -rf src/blockstack/keychain/.git
+
     -rm -rf src/blockstack/keylib
     cd src/blockstack && git clone git@github.com:blockstack/keylib-py.git keylib
     rm -rf src/blockstack/keylib/.git
