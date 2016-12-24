@@ -252,7 +252,7 @@ wikiup:
   hook:
     pre: $(PRINTM) cyan $@ start
     post: $(PRINTM) cyan $@ stop
-  else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
+  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 ```
 
@@ -388,9 +388,8 @@ endif
 
 meta:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @ Δ(data['meta']['hook']['pre'])
-    @
+    @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")
+    @ (Δ(data['meta']['hook']['pre']))
     @ (sh bootstrap.sh)
     @ (python src/hello.py)
     @ ($(MAKE) cache)
@@ -399,11 +398,10 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @ ($(MAKE) terminal)
     @ ($(MAKE) bips)
     @-($(MAKE) wikiup)
-    @
-    @ Δ(data['meta']['hook']['post'])
-    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
+    @ (Δ(data['meta']['hook']['post']))
+    @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1")
 else
-    @ Δ(data['meta']['else:host'])
+    @ (Δ(data['meta']['else:host']))
 endif
 
 
