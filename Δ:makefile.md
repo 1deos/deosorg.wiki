@@ -345,7 +345,7 @@ ifeq ($(SETCACHE),$(IS_TRUE))
     @ Δ(data['cache']['hook']['pre'])
     @
     @-(rm -rf .cache/webpy/)
-    @ (cd .cache && git clone git@github.com:webpy/webpy.git)
+    @ (cd .cache && git clone $(DeOS_GIT_REPO_WEB))
     @ (cd .cache && tar -cvzf webpy.tar.gz webpy/*)
     @ (rm -rf .cache/webpy/)
     @
@@ -424,7 +424,7 @@ ifeq ($(USECACHE),$(IS_TRUE))
     @ ([ -f ".cache/webpy.tar.gz" ] && Δ(data['webpy']['if:repo;is:cached']) || Δ(data['webpy']['else:repo']))
     @-(rm src/web.tar)
 else
-    @ (cd src/ && git clone git@github.com:webpy/webpy.git web)
+    @ (cd src/ && git clone $(DeOS_GIT_REPO_WEB) web)
 endif
     @ (rm -rf src/web/.git/)
     @-(rm src/web/.gitignore)
