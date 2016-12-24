@@ -215,12 +215,12 @@ vm:
   hook:
     pre:
       do:
-      - '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"'
-      - '$(PRINTM) cyan $@ start'
+      - '@ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")'
+      - '@ ($(PRINTM) cyan $@ start)'
     post:
       do:
-      - '$(PRINTM) cyan $@ stop'
-      - '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"'
+      - '@ ($(PRINTM) cyan $@ stop)'
+      - '@ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1")'
   do:
   - '@-([   -d "$(BASEDIR)/.vagrant/" ] && vagrant destroy DeVM --force)'
   - '@-([   -d "$(BASEDIR)/.vagrant/" ] && rm -rf $(BASEDIR)/.vagrant/)'
