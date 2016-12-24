@@ -214,6 +214,10 @@ all:
   else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 vm:
+  do:
+  - '@-([   -d "$(BASEDIR)/.vagrant/" ] && vagrant destroy DeVM --force)'
+  - '@-([   -d "$(BASEDIR)/.vagrant/" ] && rm -rf $(BASEDIR)/.vagrant/)'
+  - '@ ([ ! -d "$(BASEDIR)/.vagrant/" ] && $(SPINNER) $(UPCMD))'
   hook:
     logger:
       pre: '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"'
@@ -346,6 +350,8 @@ vm:
 ifeq ($(HOSTOS),$(ISMAC))
     @ (Δ(data['vm']['hook']['logger']['pre']))
     @ (Δ(data['vm']['hook']['printm']['pre']))
+    @
+    Δfor action in data['vm']['do']: Δ(action)
     @
     @-([   -d "$(BASEDIR)/.vagrant/" ] && vagrant destroy DeVM --force)
     @-([   -d "$(BASEDIR)/.vagrant/" ] && rm -rf $(BASEDIR)/.vagrant/)
