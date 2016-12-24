@@ -444,7 +444,9 @@ endif
 
 blockstack.venv:
 ifeq ($(HOSTOS),$(ISMAC))
-    echo $@
+    -([ -d "$(BASEDIR)/.deos/venv/darwin/blockstack" ] && rm -rf $(BASEDIR)/.deos/venv/darwin/blockstack )
+    cd $(BASEDIR)/.deos/venv/darwin && virtualenv blockstack --no-site-packages
+    source $(BASEDIR)/.deos/venv/darwin/blockstack/bin/activate && echo 'done'
 endif
 
 
