@@ -251,8 +251,8 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @-([   -d "$(BASEDIR)/.vagrant/" ] && rm -rf $(BASEDIR)/.vagrant/)
     @ ([ ! -d "$(BASEDIR)/.vagrant/" ] && $(SPINNER) $(UPCMD))
     @
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
     @$(PRINTM) cyan $@ stop
+    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
     @
 endif
 
