@@ -243,9 +243,13 @@ endif
 
 vm:
 ifeq ($(HOSTOS),$(IS_MAC))
+    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
     @$(PRINTM) cyan $@ start
-    [ ! -d $(BASEDIR)/.vagrant/ ] && $(SPINNER) $(UPCMD)
+    @
+    @[ ! -d $(BASEDIR)/.vagrant/ ] && $(SPINNER) $(UPCMD)
+    @
     @$(PRINTM) cyan $@ stop
+    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
 endif
 
 
@@ -326,6 +330,7 @@ meta:
 ifeq ($(HOSTOS),$(IS_MAC))
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
     @Δ(data['meta']['hook']['pre'])
+    @
     sh bootstrap.sh
     python src/hello.py
     @$(MAKE) cache
@@ -334,6 +339,7 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @$(MAKE) terminal
     @$(MAKE) bips
     @-$(MAKE) wikiup
+    @
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
     @Δ(data['meta']['hook']['post'])
 else
