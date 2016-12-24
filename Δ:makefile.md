@@ -125,10 +125,7 @@ properties:
 
   wiki:
     type: object
-    required: [hook, 'else:host']
-    hook:
-      type: object
-      required: [pre, post]
+    required: [hook, if, else]
 
   wikiup:
     type: object
@@ -283,9 +280,26 @@ webpy:
 
 wiki:
   hook:
-    pre: $(PRINTM) cyan $@ start
-    post: $(PRINTM) cyan $@ stop
-  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
+    pre:
+      do:
+      - '@ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")'
+      - '@ ($(PRINTM) cyan $@ start)'
+    post:
+      do:
+      - '@ ($(PRINTM) cyan $@ stop)'
+      - '@ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1")'
+  if:
+    host:
+      is:
+        mac:
+          do:
+          - '@-(rm -rf var/wiki)'
+          - '@ (cd var && git clone $(DeOS_GIT_REPO_WIKI) wiki)'
+          - '@ (rm -rf var/wiki/.git)'
+  else:
+    host:
+      do:
+      - "@ (echo \"'make $@' isn't yet supported on $(HOSTOS).\")"
 
 wikiup:
   hook:
@@ -331,15 +345,11 @@ endif
 
 wiki:
 ifeq ($(HOSTOS),$(ISMAC))
-    @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")
-    @ (Δ(data['wiki']['hook']['pre']))
-    @-(rm -rf var/wiki)
-    @ (cd var && git clone $(DeOS_GIT_REPO_WIKI) wiki)
-    @ (rm -rf var/wiki/.git)
-    @ (Δ(data['wiki']['hook']['post']))
-    @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1")
+    Δfor action in data['wiki']['hook']['pre']['do']: Δ(action)
+    Δfor action in data['wiki']['if']['host']['is']['mac']['do']: Δ(action)
+    Δfor action in data['wiki']['hook']['post']['do']: Δ(action)
 else
-    @ (Δ(data['wiki']['else:host']))
+    Δfor action in data['wiki']['else']['host']['do']: Δ(action)
 endif
 
 
