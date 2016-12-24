@@ -247,9 +247,9 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
     @$(PRINTM) cyan $@ start
     @
-    @-([  -d "$(BASEDIR)/.vagrant/" ] && vagrant destroy DeVM --force)
-    @-([  -d "$(BASEDIR)/.vagrant/" ] && rm -rf $(BASEDIR)/.vagrant/)
-    @([ ! -d "$(BASEDIR)/.vagrant/" ] && $(SPINNER) $(UPCMD))
+    @-([   -d "$(BASEDIR)/.vagrant/" ] && vagrant destroy DeVM --force)
+    @-([   -d "$(BASEDIR)/.vagrant/" ] && rm -rf $(BASEDIR)/.vagrant/)
+    @ ([ ! -d "$(BASEDIR)/.vagrant/" ] && $(SPINNER) $(UPCMD))
     @
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
     @$(PRINTM) cyan $@ stop
