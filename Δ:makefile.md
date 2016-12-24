@@ -444,12 +444,7 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @
     @ (sh bootstrap.sh)
     @ (python src/hello.py)
-    @ ($(MAKE) cache)
-    @ ($(MAKE) wiki)
-    @ ($(MAKE) webpy)
-    @ ($(MAKE) terminal)
-    @ ($(MAKE) bips)
-    Δfor cmd in data['meta']['make']: @#($(MAKE) Δ(cmd))
+    Δfor cmd in data['meta']['make']: @ ($(MAKE) Δ(cmd))
     @-($(MAKE) wikiup)
     @
     @ (Δ(data['meta']['hook']['printm']['post']))
