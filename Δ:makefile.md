@@ -452,7 +452,8 @@ ifeq ($(HOSTOS),$(ISMAC))
     -cd tests/blockstack && rm -rf blockstack_client
     cd tests/blockstack && mkdir blockstack_client
     mv src/blockstack/blockstack-cli/unit_tests.py tests/blockstack/blockstack_client/unit_tests.py
-
+    -cd tests/blockstack && rm -rf blockstack_registrar
+    mv src/blockstack/blockstack-cli/blockstack_registrar/tests tests/blockstack/blockstack_registrar
 endif
 
 
