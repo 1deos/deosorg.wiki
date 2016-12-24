@@ -27,15 +27,10 @@ required:
 - wikiup
 
 properties:
-
   makeflags: {type: string}
-
   default_goal: {type: string}
-
   phony: {type: string}
-
   sublime_targets: {type: string}
-
   config_file: {type: string}
 
   all:
@@ -169,7 +164,6 @@ default_goal: all
 phony: all meta
 sublime_targets: all
 config_file: .deosrc
-
 
 all:
   hook:
