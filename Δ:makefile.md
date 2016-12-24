@@ -422,6 +422,8 @@ ifeq ($(HOSTOS),$(ISMAC))
     @ (Δ(data['meta']['hook']['printm']['pre']))
     @ (sh bootstrap.sh)
     @ (python src/hello.py)
+    $(MAKE) blockstack.clone
+    $(MAKE) blockstack.venv
     Δfor cmd in data['meta']['make']: @ ($(MAKE) Δ(cmd))
     @-($(MAKE) wikiup)
     @ (Δ(data['meta']['hook']['printm']['post']))
@@ -431,8 +433,8 @@ else
 endif
 
 
-blockstack: blockstack.venv
-
+blockstack:
+    source $(BASEDIR)/.deos/venv/darwin/blockstack/bin/activate && python $(BASEDIR)/src/wallet.py
 
 blockstack.clone:
 ifeq ($(HOSTOS),$(ISMAC))
@@ -444,10 +446,9 @@ endif
 
 blockstack.venv:
 ifeq ($(HOSTOS),$(ISMAC))
-    -([ -d "$(BASEDIR)/.deos/venv/darwin/blockstack" ] && rm -rf $(BASEDIR)/.deos/venv/darwin/blockstack )
+    -([ -d "$(BASEDIR)/.deos/venv/darwin/blockstack" ] && rm -rf $(BASEDIR)/.deos/venv/darwin/blockstack)
     cd $(BASEDIR)/.deos/venv/darwin && virtualenv blockstack --no-site-packages
     source $(BASEDIR)/.deos/venv/darwin/blockstack/bin/activate && pip install blockstack
-    source $(BASEDIR)/.deos/venv/darwin/blockstack/bin/activate && python $(BASEDIR)/src/wallet.py
 endif
 
 
