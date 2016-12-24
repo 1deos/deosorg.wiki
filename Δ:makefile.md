@@ -274,7 +274,9 @@ all: #clean install build venv lint
 ifeq ($(HOSTOS),$(IS_MAC))
     @ (Δ(data['all']['hook']['logger']['pre']))
     @ (Δ(data['all']['hook']['printm']['pre']))
+    @
     @ (Δ(data['all']['if:host;is:mac']))
+    @
     @ (Δ(data['all']['hook']['printm']['post']))
     @ (Δ(data['all']['hook']['logger']['post']))
 else
