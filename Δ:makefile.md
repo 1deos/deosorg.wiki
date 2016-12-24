@@ -336,15 +336,18 @@ cache:
 ifeq ($(HOSTOS),$(IS_MAC))
 ifeq ($(SETCACHE),$(IS_TRUE))
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
+    @
     @Δ(data['cache']['hook']['pre'])
     @-rm -rf .cache/webpy/
     @cd .cache && git clone git@github.com:webpy/webpy.git
     @cd .cache && tar -cvzf webpy.tar.gz webpy/*
     @rm -rf .cache/webpy/
+    @
     @-rm -rf .cache/hyper/
     @cd .cache && git clone git@github.com:zeit/hyper.git
     @cd .cache && tar -cvzf hyper.tar.gz hyper/*
     @rm -rf .cache/hyper/
+    @
     @Δ(data['cache']['hook']['post'])
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
 endif
