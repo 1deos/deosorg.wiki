@@ -460,6 +460,10 @@ ifeq ($(HOSTOS),$(ISMAC))
     mv src/blockstack/blockstack-cli/unit_tests.py tests/blockstack/blockstack_client/unit_tests.py
     -cd tests/blockstack && rm -rf blockstack_registrar
     mv src/blockstack/blockstack-cli/blockstack_registrar/tests tests/blockstack/blockstack_registrar
+
+    -cd src/blockstack && rm -rf pybitcoin
+    cd src/blockstack && git clone git@github.com:blockstack/pybitcoin.git
+    cd src/blockstack/pybitcoin && rm -rf .git
 endif
 
 
