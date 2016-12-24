@@ -58,8 +58,9 @@ properties:
 
   vm:
     type: object
-    required: [hook]
+    required: [hook, 'else:host']
     properties:
+      else:host: {type: string}
       hook:
         type: object
         required: [logger, printm]
@@ -205,6 +206,7 @@ vm:
     printm:
       pre: $(PRINTM) cyan $@ start
       post: $(PRINTM) cyan $@ stop
+  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 bips:
   hook:
@@ -327,7 +329,7 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @ (Δ(data['vm']['hook']['printm']['post']))
     @ (Δ(data['vm']['hook']['logger']['post']))
 else
-    @ (echo "'make $@' isn't yet supported on $(HOSTOS).")
+    @ (Δ(data['vm']['else:host']))
 endif
 
 
