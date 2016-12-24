@@ -464,6 +464,9 @@ ifeq ($(HOSTOS),$(ISMAC))
     -cd src/blockstack && rm -rf pybitcoin
     cd src/blockstack && git clone git@github.com:blockstack/pybitcoin.git
     cd src/blockstack/pybitcoin && rm -rf .git
+    -cd tests/blockstack && rm -rf pybitcoin
+    mv src/blockstack/pybitcoin/tests tests/blockstack/pybitcoin
+    mv src/blockstack/pybitcoin/unit_tests.py tests/blockstack/pybitcoin/unit_tests.py
 endif
 
 
