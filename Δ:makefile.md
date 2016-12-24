@@ -35,9 +35,25 @@ properties:
   all:
     type: object
     required: [hook, 'if:host;is:mac', 'else:host']
-    hook:
-      type: object
-      required: [pre, post]
+    properties:
+      if:host;is:mac: {type: string}
+      else:host: {type: string}
+      hook:
+        type: object
+        required: [logger, printm]
+        properties:
+          logger:
+            type: object
+            required: [pre, post]
+            properties:
+              pre: {type: string}
+              post: {type: string}
+          printm:
+            type: object
+            required: [pre, post]
+            properties:
+              pre: {type: string}
+              post: {type: string}
 
   bips:
     type: object
@@ -135,8 +151,12 @@ config_file: .deosrc
 
 all:
   hook:
-    pre: $(PRINTM) cyan $@ start
-    post: $(PRINTM) cyan $@ stop
+    logger:
+      pre: '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"'
+      post: '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"'
+    printm:
+      pre: $(PRINTM) cyan $@ start
+      post: $(PRINTM) cyan $@ stop
   if:host;is:mac: python src/hello.py
   else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
@@ -234,9 +254,9 @@ include .deosrc
 all: #clean install build venv lint
 ifeq ($(HOSTOS),$(IS_MAC))
     @($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")
-    @(Δ(data['all']['hook']['pre']))
+    @(Δ(data['all']['hook']['printm']['pre']))
     @(Δ(data['all']['if:host;is:mac']))
-    @(Δ(data['all']['hook']['post']))
+    @(Δ(data['all']['hook']['printm']['post']))
     @($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1")
 else
     @(Δ(data['all']['else:host']))
