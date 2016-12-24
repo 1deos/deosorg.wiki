@@ -58,25 +58,23 @@ properties:
 
   vm:
     type: object
-    required: [hook, 'else:host']
+    required: [do, else, hook]
     properties:
-      else:host: {type: string}
+      else:
+        type: object
+        required: [host]
+        properties:
+          host: {type: string}
       hook:
         type: object
-        required: [logger, printm]
+        required: [pre, post]
         properties:
-          logger:
+          pre:
             type: object
-            required: [pre, post]
-            properties:
-              pre: {type: string}
-              post: {type: string}
-          printm:
+            required: [do]
+          post:
             type: object
-            required: [pre, post]
-            properties:
-              pre: {type: string}
-              post: {type: string}
+            required: [do]
 
   bips:
     type: object
@@ -214,18 +212,21 @@ all:
   else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 vm:
+  hook:
+    pre:
+      do:
+      - '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"'
+      - '$(PRINTM) cyan $@ start'
+    post:
+      do:
+      - '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"'
+      - '$(PRINTM) cyan $@ stop'
   do:
   - '@-([   -d "$(BASEDIR)/.vagrant/" ] && vagrant destroy DeVM --force)'
   - '@-([   -d "$(BASEDIR)/.vagrant/" ] && rm -rf $(BASEDIR)/.vagrant/)'
   - '@ ([ ! -d "$(BASEDIR)/.vagrant/" ] && $(SPINNER) $(UPCMD))'
-  hook:
-    logger:
-      pre: '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"'
-      post: '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"'
-    printm:
-      pre: $(PRINTM) cyan $@ start
-      post: $(PRINTM) cyan $@ stop
-  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
+  else:
+    host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 bips:
   hook:
@@ -348,13 +349,11 @@ endif
 
 vm:
 ifeq ($(HOSTOS),$(ISMAC))
-    @ (Δ(data['vm']['hook']['logger']['pre']))
-    @ (Δ(data['vm']['hook']['printm']['pre']))
+    Δfor action in data['vm']['hook']['pre']['do']: Δ(action)
     Δfor action in data['vm']['do']: Δ(action)
-    @ (Δ(data['vm']['hook']['printm']['post']))
-    @ (Δ(data['vm']['hook']['logger']['post']))
+    Δfor action in data['vm']['hook']['post']['do']: Δ(action)
 else
-    @ (Δ(data['vm']['else:host']))
+    Δ(data['vm']['else']['host'])
 endif
 
 
