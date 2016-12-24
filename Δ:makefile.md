@@ -254,8 +254,11 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @$(PRINTM) cyan $@ stop
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
     @
+else
+    @
+    @(echo "'make $@' isn't yet supported on $(HOSTOS).")
+    @
 endif
-
 
 wiki:
 ifeq ($(HOSTOS),$(IS_MAC))
