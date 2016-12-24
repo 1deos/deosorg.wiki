@@ -416,6 +416,7 @@ meta:
 ifeq ($(HOSTOS),$(IS_MAC))
     @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")
     @ (Δ(data['meta']['hook']['pre']))
+    Δfor var in range(0, 10): #Δ(var)
     @ (sh bootstrap.sh)
     @ (python src/hello.py)
     @ ($(MAKE) cache)
