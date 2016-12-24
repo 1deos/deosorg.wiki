@@ -27,10 +27,15 @@ required:
 - wikiup
 
 properties:
+
   makeflags: {type: string}
+
   default_goal: {type: string}
+
   phony: {type: string}
+
   sublime_targets: {type: string}
+
   config_file: {type: string}
 
   all:
