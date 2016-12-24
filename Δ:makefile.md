@@ -135,8 +135,8 @@ config_file: .deosrc
 
 all:
   hook:
-    pre: echo && $(PRINTM) cyan $@ start
-    post: $(PRINTM) cyan $@ stop && echo
+    pre: $(PRINTM) cyan $@ start
+    post: $(PRINTM) cyan $@ stop
   if:host;is:mac: python src/hello.py
   else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
