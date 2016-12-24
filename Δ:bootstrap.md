@@ -58,9 +58,9 @@ deos_venv() {
 }
 
 deos_init() {
-  for path in .deos .deos/bin .deos/obj .deos/venv\
-              .deos/bin/darwin .deos/bin/vagrant .deos/bin/travis\
-              .deos/obj/darwin .deos/obj/vagrant .deos/obj/travis\
+  for path in .deos .deos/bin .deos/obj .deos/venv\\
+              .deos/bin/darwin .deos/bin/vagrant .deos/bin/travis\\
+              .deos/obj/darwin .deos/obj/vagrant .deos/obj/travis\\
               .deos/venv/darwin .deos/venv/vagrant .deos/venv/travis
   do
     [ ! -d "$path" ] && mkdir $path
