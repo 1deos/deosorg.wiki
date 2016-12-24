@@ -294,7 +294,7 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @ $(PRINTM) cyan $@ stop
     @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
 else
-    @(echo "'make $@' isn't yet supported on $(HOSTOS).")
+    @ (echo "'make $@' isn't yet supported on $(HOSTOS).")
 endif
 
 
@@ -332,7 +332,7 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @ Δ(data['wikiup']['hook']['post'])
     @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
 else
-    @Δ(data['wikiup']['else:host'])
+    @ Δ(data['wikiup']['else:host'])
 endif
 
 
@@ -356,7 +356,7 @@ ifeq ($(SETCACHE),$(IS_TRUE))
     @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
 endif
 else
-    @Δ(data['cache']['else:host'])
+    @ Δ(data['cache']['else:host'])
 endif
 
 
