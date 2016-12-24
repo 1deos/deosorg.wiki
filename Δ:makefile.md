@@ -392,7 +392,7 @@ endif
 
 cache:
 ifeq ($(HOSTOS),$(ISMAC))
-ifeq ($(SETCACHE),$(IS_TRUE))
+ifeq ($(SETCACHE),$(ISTRUE))
     @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")
     @ (Δ(data['cache']['hook']['pre']))
     @-(rm -rf .cache/webpy)
@@ -459,7 +459,7 @@ ifeq ($(HOSTOS),$(ISMAC))
     @ ($(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0")
     @ (Δ(data['webpy']['hook']['pre']))
     @-(rm -rf src/web/)
-ifeq ($(USECACHE),$(IS_TRUE))
+ifeq ($(USECACHE),$(ISTRUE))
     @-(rm src/web.tar)
     @ ([ -f ".cache/webpy.tar.gz" ] && Δ(data['webpy']['if:repo;is:cached']) || Δ(data['webpy']['else:repo']))
     @-(rm src/web.tar)
