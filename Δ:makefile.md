@@ -443,8 +443,12 @@ ifeq ($(HOSTOS),$(ISMAC))
 
     -cd docs/blockstack && rm -rf blockstack_client
     mv src/blockstack/blockstack-cli/docs docs/blockstack/blockstack_client
+    mv src/blockstack/blockstack-cli/README.md docs/blockstack/blockstack_client/README.md
+    mv src/blockstack/blockstack-cli/LICENSE docs/blockstack/blockstack_client/LICENSE
     -cd docs/blockstack && rm -rf blockstack_registrar
     mv src/blockstack/blockstack-cli/blockstack_registrar/doc docs/blockstack/blockstack_registrar
+    mv src/blockstack/blockstack-cli/blockstack_registrar/README.md docs/blockstack/blockstack_registrar/README.md
+    mv src/blockstack/blockstack-cli/blockstack_registrar/LICENSE docs/blockstack/blockstack_registrar/LICENSE
 
     -cd tools/blockstack && rm -rf blockstack_client
     mv src/blockstack/blockstack-cli/tools tools/blockstack/blockstack_client
