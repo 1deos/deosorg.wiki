@@ -333,7 +333,7 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @$(MAKE) bips
     @-$(MAKE) wikiup
     @Δ(data['meta']['hook']['post'])
-    @$(LOGGER) "DEBUG" "$(HOSTOS) : make : $@ : 0"
+    @$(LOGGER) "DEBUG" "$(HOSTOS) : make : $@ : 1"
 else
     @Δ(data['meta']['else:host'])
 endif
