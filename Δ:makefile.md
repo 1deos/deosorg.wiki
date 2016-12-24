@@ -249,6 +249,8 @@ meta:
   - webpy
   - terminal
   - bips
+  - blockstack
+  - pycpp
   hook:
     logger:
       pre: '$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"'
