@@ -441,12 +441,10 @@ meta:
 ifeq ($(HOSTOS),$(ISMAC))
     @ (Δ(data['meta']['hook']['logger']['pre']))
     @ (Δ(data['meta']['hook']['printm']['pre']))
-    @
     @ (sh bootstrap.sh)
     @ (python src/hello.py)
     Δfor cmd in data['meta']['make']: @ ($(MAKE) Δ(cmd))
     @-($(MAKE) wikiup)
-    @
     @ (Δ(data['meta']['hook']['printm']['post']))
     @ (Δ(data['meta']['hook']['logger']['post']))
 else
