@@ -239,8 +239,8 @@ webpy:
     pre: $(PRINTM) magenta $@ start
     post: $(PRINTM) magenta $@ stop
   if:repo;is:cached: (cp .cache/webpy.tar.gz src/web.tar.gz && gunzip src/web.tar.gz && cd src && tar -xvf web.tar && mv webpy web)
-  else:repo: (cd src && git clone $(DeOS_GIT_REPO_WEB) web)
-  else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
+  else:repo: cd src && git clone $(DeOS_GIT_REPO_WEB) web
+  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 wiki:
   hook:
