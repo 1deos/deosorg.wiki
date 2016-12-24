@@ -350,9 +350,7 @@ vm:
 ifeq ($(HOSTOS),$(ISMAC))
     @ (Δ(data['vm']['hook']['logger']['pre']))
     @ (Δ(data['vm']['hook']['printm']['pre']))
-    @
     Δfor action in data['vm']['do']: Δ(action)
-    @
     @ (Δ(data['vm']['hook']['printm']['post']))
     @ (Δ(data['vm']['hook']['logger']['post']))
 else
