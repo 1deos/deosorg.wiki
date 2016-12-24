@@ -467,7 +467,7 @@ ifeq ($(HOSTOS),$(ISMAC))
     mv src/blockstack/keylib/README.md docs/blockstack/keylib/README.md
     -rm -rf tests/blockstack/keylib
     mkdir tests/blockstack/keylib
-
+    mv src/blockstack/keylib/unit_tests.py tests/blockstack/keylib/unit_tests.py
 
     -rm -rf src/blockstack/virtualchain
     cd src/blockstack && git clone git@github.com:blockstack/virtualchain.git
