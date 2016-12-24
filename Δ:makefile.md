@@ -213,8 +213,8 @@ lint:
   hook:
     pre: $(PRINTM) magenta $@ start
     post: $(PRINTM) magenta $@ stop
-  if:host;is:mac: (travis lint .travis.yml)
-  else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
+  if:host;is:mac: travis lint .travis.yml
+  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 meta:
   hook:
@@ -472,13 +472,11 @@ endif
 
 lint:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @ Δ(data['lint']['hook']['pre'])
-    @
-    @ Δ(data['lint']['if:host;is:mac'])
-    @
-    @ Δ(data['lint']['hook']['post'])
+    @ (Δ(data['lint']['hook']['pre']))
+    @ (Δ(data['lint']['if:host;is:mac']))
+    @ (Δ(data['lint']['hook']['post']))
 else
-    @ Δ(data['lint']['else:host'])
+    @ (Δ(data['lint']['else:host']))
 endif
 ```
 
