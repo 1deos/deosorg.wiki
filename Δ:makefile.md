@@ -272,27 +272,27 @@ include .deosrc
 
 all: #clean install build venv lint
 ifeq ($(HOSTOS),$(IS_MAC))
-    @(Δ(data['all']['hook']['logger']['pre']))
-    @(Δ(data['all']['hook']['printm']['pre']))
-    @(Δ(data['all']['if:host;is:mac']))
-    @(Δ(data['all']['hook']['printm']['post']))
-    @(Δ(data['all']['hook']['logger']['post']))
+    @ (Δ(data['all']['hook']['logger']['pre']))
+    @ (Δ(data['all']['hook']['printm']['pre']))
+    @ (Δ(data['all']['if:host;is:mac']))
+    @ (Δ(data['all']['hook']['printm']['post']))
+    @ (Δ(data['all']['hook']['logger']['post']))
 else
-    @(Δ(data['all']['else:host']))
+    @ (Δ(data['all']['else:host']))
 endif
 
 
 vm:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @$(PRINTM) cyan $@ start
+    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
+    @ $(PRINTM) cyan $@ start
     @
     @-([   -d "$(BASEDIR)/.vagrant/" ] && vagrant destroy DeVM --force)
     @-([   -d "$(BASEDIR)/.vagrant/" ] && rm -rf $(BASEDIR)/.vagrant/)
     @ ([ ! -d "$(BASEDIR)/.vagrant/" ] && $(SPINNER) $(UPCMD))
     @
-    @$(PRINTM) cyan $@ stop
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
+    @ $(PRINTM) cyan $@ stop
+    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
 else
     @(echo "'make $@' isn't yet supported on $(HOSTOS).")
 endif
@@ -300,22 +300,24 @@ endif
 
 wiki:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @Δ(data['wiki']['hook']['pre'])
-    @-rm -rf var/wiki/
-    @cd var/ && git clone git@github.com:DeSantisInc/DeOS.wiki.git wiki
-    @rm -rf var/wiki/.git/
-    @Δ(data['wiki']['hook']['post'])
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
+    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
+    @ Δ(data['wiki']['hook']['pre'])
+    @
+    @-(rm -rf var/wiki/)
+    @ (cd var/ && git clone git@github.com:DeSantisInc/DeOS.wiki.git wiki)
+    @ (rm -rf var/wiki/.git/)
+    @
+    @ Δ(data['wiki']['hook']['post'])
+    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
 else
-    @Δ(data['wiki']['else:host'])
+    @ Δ(data['wiki']['else:host'])
 endif
 
 
 wikiup:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @Δ(data['wikiup']['hook']['pre'])
+    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
+    @ Δ(data['wikiup']['hook']['pre'])
     @
     @-(rm -rf var/wiki/)
     @ (cd var/ && git clone git@github.com:DeSantisInc/DeOS.wiki.git wiki)
@@ -327,8 +329,8 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @ (cd var/ && git clone git@github.com:DeSantisInc/DeOS.wiki.git wiki)
     @ (rm -rf var/wiki/.git/)
     @
-    @Δ(data['wikiup']['hook']['post'])
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
+    @ Δ(data['wikiup']['hook']['post'])
+    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
 else
     @Δ(data['wikiup']['else:host'])
 endif
@@ -337,8 +339,8 @@ endif
 cache:
 ifeq ($(HOSTOS),$(IS_MAC))
 ifeq ($(SETCACHE),$(IS_TRUE))
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @Δ(data['cache']['hook']['pre'])
+    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
+    @ Δ(data['cache']['hook']['pre'])
     @
     @-(rm -rf .cache/webpy/)
     @ (cd .cache && git clone git@github.com:webpy/webpy.git)
@@ -350,8 +352,8 @@ ifeq ($(SETCACHE),$(IS_TRUE))
     @ (cd .cache && tar -cvzf hyper.tar.gz hyper/*)
     @ (rm -rf .cache/hyper/)
     @
-    @Δ(data['cache']['hook']['post'])
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
+    @ Δ(data['cache']['hook']['post'])
+    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
 endif
 else
     @Δ(data['cache']['else:host'])
@@ -360,125 +362,139 @@ endif
 
 bips:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @(Δ(data['bips']['hook']['logger']['pre']))
-    @(Δ(data['bips']['hook']['printm']['pre']))
+    @ (Δ(data['bips']['hook']['logger']['pre']))
+    @ (Δ(data['bips']['hook']['printm']['pre']))
     @
     @-(rm -rf doc/bips)
     @ (cd doc/ && git clone git@github.com:bitcoin/bips.git)
     @ (rm -rf doc/bips/.git/)
     @
-    @(Δ(data['bips']['hook']['printm']['post']))
-    @(Δ(data['bips']['hook']['logger']['post']))
+    @ (Δ(data['bips']['hook']['printm']['post']))
+    @ (Δ(data['bips']['hook']['logger']['post']))
 else
-    @(Δ(data['bips']['else:host']))
+    @ (Δ(data['bips']['else:host']))
 endif
 
 
 terminal:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @Δ(data['terminal']['hook']['pre'])
+    @ Δ(data['terminal']['hook']['pre'])
     @
     @-(rm -rf app/terminal)
     @ (cd app/ && git clone git@github.com:zeit/hyper.git terminal)
     @ (rm -rf app/terminal/.git/ app/terminal/.github/)
     @
-    @Δ(data['terminal']['hook']['post'])
+    @ Δ(data['terminal']['hook']['post'])
 else
-    @Δ(data['terminal']['else:host'])
+    @ Δ(data['terminal']['else:host'])
 endif
 
 
 meta:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @Δ(data['meta']['hook']['pre'])
-    @sh bootstrap.sh
-    @python src/hello.py
-    @$(MAKE) cache
-    @$(MAKE) wiki
-    @$(MAKE) webpy
-    @$(MAKE) terminal
-    @$(MAKE) bips
-    @-$(MAKE) wikiup
-    @Δ(data['meta']['hook']['post'])
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
+    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
+    @ Δ(data['meta']['hook']['pre'])
+    @
+    @ (sh bootstrap.sh)
+    @ (python src/hello.py)
+    @ ($(MAKE) cache)
+    @ ($(MAKE) wiki)
+    @ ($(MAKE) webpy)
+    @ ($(MAKE) terminal)
+    @ ($(MAKE) bips)
+    @-($(MAKE) wikiup)
+    @
+    @ Δ(data['meta']['hook']['post'])
+    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
 else
-    @Δ(data['meta']['else:host'])
+    @ Δ(data['meta']['else:host'])
 endif
 
 
 webpy:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
-    @Δ(data['webpy']['hook']['pre'])
-    @-rm -rf src/web/
+    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
+    @ Δ(data['webpy']['hook']['pre'])
+    @
+    @-(rm -rf src/web/)
 ifeq ($(USECACHE),$(IS_TRUE))
-    @-rm src/web.tar
-    @[ -f ".cache/webpy.tar.gz" ] && Δ(data['webpy']['if:repo;is:cached']) || Δ(data['webpy']['else:repo'])
-    @-rm src/web.tar
+    @-(rm src/web.tar)
+    @ ([ -f ".cache/webpy.tar.gz" ] && Δ(data['webpy']['if:repo;is:cached']) || Δ(data['webpy']['else:repo']))
+    @-(rm src/web.tar)
 else
-    @cd src/ && git clone git@github.com:webpy/webpy.git web
+    @ (cd src/ && git clone git@github.com:webpy/webpy.git web)
 endif
-    @rm -rf src/web/.git/
-    @-rm src/web/.gitignore
-    @-rm src/web/.travis.yml
-    @mv src/web/test/ test/web/
-    @mv src/web/docs/ doc/web/
-    @Δ(data['webpy']['hook']['post'])
-    @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
+    @ (rm -rf src/web/.git/)
+    @-(rm src/web/.gitignore)
+    @-(rm src/web/.travis.yml)
+    @ (mv src/web/test/ test/web/)
+    @ (mv src/web/docs/ doc/web/)
+    @
+    @ Δ(data['webpy']['hook']['post'])
+    @ $(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 1"
 else
-    @Δ(data['webpy']['else:host'])
+    @ Δ(data['webpy']['else:host'])
 endif
 
 
 clean:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @Δ(data['clean']['hook']['pre'])
-    @([ -d ".deos" ] && $(DeOS_RM_DOTDEOS) || echo "$@:else")
-    @Δ(data['clean']['hook']['post'])
+    @ Δ(data['clean']['hook']['pre'])
+    @
+    @ ([ -d ".deos" ] && $(DeOS_RM_DOTDEOS) || echo "$@:else")
+    @
+    @ Δ(data['clean']['hook']['post'])
 else
-    @Δ(data['clean']['else:host'])
+    @ Δ(data['clean']['else:host'])
 endif
 
 
 install:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @Δ(data['install']['hook']['pre'])
-    @([ ! -x "$(DeOS_BIN_TRAVIS)" ] && $(DeOS_ADD_TRAVIS) || echo "$@:else")
-    @Δ(data['install']['hook']['post'])
+    @ Δ(data['install']['hook']['pre'])
+    @
+    @ ([ ! -x "$(DeOS_BIN_TRAVIS)" ] && $(DeOS_ADD_TRAVIS) || echo "$@:else")
+    @
+    @ Δ(data['install']['hook']['post'])
 else
-    @Δ(data['install']['else:host'])
+    @ Δ(data['install']['else:host'])
 endif
 
 
 build:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @Δ(data['build']['hook']['pre'])
-    @([ ! -d ".deos" ] && $(DeOS_ADD_DOTDEOS) || echo "$@:else")
-    @Δ(data['build']['hook']['post'])
+    @ Δ(data['build']['hook']['pre'])
+    @
+    @ ([ ! -d ".deos" ] && $(DeOS_ADD_DOTDEOS) || echo "$@:else")
+    @
+    @ Δ(data['build']['hook']['post'])
 else
-    @Δ(data['build']['else:host'])
+    @ Δ(data['build']['else:host'])
 endif
 
 
 venv:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @Δ(data['venv']['hook']['pre'])
-    @([ -d ".deos/venv" ] && rm -rf .deos/venv || echo "$@:else")
-    @([ ! -d ".deos/venv" ] && mkdir .deos/venv .deos/venv/darwin .deos/venv/vagrant .deos/venv/travis || echo "$@:else")
-    @Δ(data['venv']['hook']['post'])
+    @ Δ(data['venv']['hook']['pre'])
+    @
+    @ ([   -d ".deos/venv" ] && rm -rf .deos/venv || echo "$@:else")
+    @ ([ ! -d ".deos/venv" ] && mkdir .deos/venv .deos/venv/darwin .deos/venv/vagrant .deos/venv/travis || echo "$@:else")
+    @
+    @ Δ(data['venv']['hook']['post'])
 else
-    @Δ(data['venv']['else:host'])
+    @ Δ(data['venv']['else:host'])
 endif
 
 
 lint:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @Δ(data['lint']['hook']['pre'])
-    @Δ(data['lint']['if:host;is:mac'])
-    @Δ(data['lint']['hook']['post'])
+    @ Δ(data['lint']['hook']['pre'])
+    @
+    @ Δ(data['lint']['if:host;is:mac'])
+    @
+    @ Δ(data['lint']['hook']['post'])
 else
-    @Δ(data['lint']['else:host'])
+    @ Δ(data['lint']['else:host'])
 endif
 ```
 
