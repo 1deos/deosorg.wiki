@@ -201,13 +201,13 @@ clean:
   hook:
     pre: $(PRINTM) cyan $@ start
     post: $(PRINTM) cyan $@ stop
-  else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
+  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 install:
   hook:
     pre: $(PRINTM) yellow $@ start
     post: $(PRINTM) yellow $@ stop
-  else:host: (echo "'make $@' isn't yet supported on $(HOSTOS).")
+  else:host: echo "'make $@' isn't yet supported on $(HOSTOS)."
 
 lint:
   hook:
@@ -425,25 +425,21 @@ endif
 
 clean:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @ Δ(data['clean']['hook']['pre'])
-    @
+    @ (Δ(data['clean']['hook']['pre']))
     @ ([ -d ".deos" ] && $(DeOS_RM_DOTDEOS) || echo "$@:else")
-    @
-    @ Δ(data['clean']['hook']['post'])
+    @ (Δ(data['clean']['hook']['post']))
 else
-    @ Δ(data['clean']['else:host'])
+    @ (Δ(data['clean']['else:host']))
 endif
 
 
 install:
 ifeq ($(HOSTOS),$(IS_MAC))
-    @ Δ(data['install']['hook']['pre'])
-    @
+    @ (Δ(data['install']['hook']['pre']))
     @ ([ ! -x "$(DeOS_BIN_TRAVIS)" ] && $(DeOS_ADD_TRAVIS) || echo "$@:else")
-    @
-    @ Δ(data['install']['hook']['post'])
+    @ (Δ(data['install']['hook']['post']))
 else
-    @ Δ(data['install']['else:host'])
+    @ (Δ(data['install']['else:host']))
 endif
 
 
