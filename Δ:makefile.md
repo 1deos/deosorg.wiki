@@ -219,7 +219,7 @@ wikiup:
 
 ## Template
 
-```sh
+```makefile
 Δ with (data=None)
 
 export MAKEFLAGS=Δ(data['makeflags'])
@@ -387,8 +387,8 @@ ifeq ($(HOSTOS),$(IS_MAC))
     @$(LOGGER) "INFO" "$(HOSTOS) : make : $@ : 0"
     @Δ(data['meta']['hook']['pre'])
     @
-    sh bootstrap.sh
-    python src/hello.py
+    @sh bootstrap.sh
+    @python src/hello.py
     @$(MAKE) cache
     @$(MAKE) wiki
     @$(MAKE) webpy
